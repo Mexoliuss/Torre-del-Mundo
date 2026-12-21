@@ -4,17 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "52f4b360af6479bf",
+        "id": "ecd1283c0693b37f",
         "type": "tabs",
         "children": [
           {
-            "id": "2d91060d78e0be3c",
+            "id": "2e2619d1374bb556",
             "type": "leaf",
             "state": {
-              "type": "empty",
+              "type": "graph",
               "state": {},
-              "icon": "lucide-file",
-              "title": "Nueva pestaña"
+              "icon": "lucide-git-fork",
+              "title": "Vista gráfica"
             }
           }
         ]
@@ -181,13 +181,17 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "2d91060d78e0be3c",
+  "active": "2e2619d1374bb556",
   "lastOpenFiles": [
+    "Sin título.canvas",
+    "Sin nombre",
     "Concepto.md",
+    "Mundo.md",
+    "Personaje.md",
+    "protagonista.md",
+    "Prototipo.md",
     "Items.md",
     "Tareas.md",
-    "Personajes.md",
-    "Mundo.md",
     "Mecánicas.md",
     "Sin título.base",
     "Bienvenido.md",
