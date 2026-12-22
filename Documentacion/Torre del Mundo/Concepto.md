@@ -1,6 +1,6 @@
 **Torre del Mundo**
 *Resumen (pitch)*
-RPG 2D de exploración y combate en tiempo real. El [[Personaje]] vive en una isla central dominada por una gran torre. Desde allí viaja a cuatro islas elementales a derrotar monstruos y conseguir materiales, los intercambia con aldeanos por equipo mejor y se enfrenta a los pisos de la torre.
+RPG 2D de exploración y combate en tiempo real. El [[Jugador]] vive en una isla central dominada por una gran torre. Desde allí viaja a cuatro islas elementales a derrotar monstruos y conseguir materiales, los intercambia con aldeanos por equipo mejor y se enfrenta a los pisos de la torre.
 Cada piso superado *sube el nivel del [[mundo]]*, haciendo más fuertes a los monstruos pero también mejorando sus drops y el equipo disponible.
 
 **Pilares de diseño:**

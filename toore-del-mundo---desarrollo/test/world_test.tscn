@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://cemtorn022il5"]
 
 [ext_resource type="PackedScene" uid="uid://687opdg182w1" path="res://entidades/jugador/jugador.tscn" id="1_1lugb"]
+[ext_resource type="Script" uid="uid://6twa5u48likc" path="res://test/world_test.gd" id="1_2ok24"]
+[ext_resource type="Resource" uid="uid://cto2tbjmrwikt" path="res://data/items/itemPrueba1.tres" id="2_utu8p"]
+[ext_resource type="Resource" uid="uid://dqn8g2w7ukk38" path="res://data/items/itemPrueba2.tres" id="3_wct38"]
 
 [node name="WorldTest" type="Node2D" unique_id=1907321190]
+script = ExtResource("1_2ok24")
+item_a = ExtResource("2_utu8p")
+item_b = ExtResource("3_wct38")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=299760292]
 anchors_preset = 8

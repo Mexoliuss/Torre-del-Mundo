@@ -147,7 +147,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Idle_left",
-"speed": 5.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -176,7 +176,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Idle_right",
-"speed": 5.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -199,7 +199,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Walk_left",
-"speed": 5.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -222,7 +222,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Walk_right",
-"speed": 5.0
+"speed": 6.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_utu8p"]
@@ -234,7 +234,7 @@ script = ExtResource("1_vvei2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2111959983]
 sprite_frames = SubResource("SpriteFrames_58epi")
-animation = &"Idle_left"
+animation = &"Walk_right"
 autoplay = "Idle_right"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=244861308]

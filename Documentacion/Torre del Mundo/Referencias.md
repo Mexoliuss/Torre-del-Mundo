@@ -1,5 +1,0 @@
-**Sprites**
-
-**Música**
-
-**Sonidos**
