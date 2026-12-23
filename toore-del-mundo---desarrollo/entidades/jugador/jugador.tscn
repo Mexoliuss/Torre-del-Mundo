@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dywkvwo08lvaj" path="res://entidades/jugador/sprites/Idle.png" id="2_i8lgo"]
 [ext_resource type="Texture2D" uid="uid://cfj1sj2j8xo8u" path="res://entidades/jugador/sprites/Walk_left.png" id="4_2rudo"]
 [ext_resource type="Texture2D" uid="uid://ccflbxvh41fu0" path="res://entidades/jugador/sprites/Walk_right.png" id="5_r0ul3"]
+[ext_resource type="Script" uid="uid://wk0bnvo2xvid" path="res://componentes/hitbox.gd" id="6_2rudo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ow0e5"]
 atlas = ExtResource("2_5xbqb")
@@ -147,7 +148,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Idle_left",
-"speed": 6.0
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -176,7 +177,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Idle_right",
-"speed": 6.0
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -229,12 +230,15 @@ animations = [{
 radius = 16.0
 height = 32.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_38b8f"]
+size = Vector2(27, 53)
+
 [node name="Jugador" type="CharacterBody2D" unique_id=923909016]
 script = ExtResource("1_vvei2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2111959983]
 sprite_frames = SubResource("SpriteFrames_58epi")
-animation = &"Walk_right"
+animation = &"Idle_left"
 autoplay = "Idle_right"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=244861308]
@@ -242,3 +246,17 @@ position = Vector2(0, 25)
 shape = SubResource("CapsuleShape2D_utu8p")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1598906477]
+
+[node name="PuntoDeAtaque" type="Node2D" parent="." unique_id=1813547015]
+
+[node name="HitBox" type="Area2D" parent="PuntoDeAtaque" unique_id=1593282254]
+collision_layer = 8
+collision_mask = 4
+monitoring = false
+monitorable = false
+script = ExtResource("6_2rudo")
+metadata/_custom_type_script = "uid://wk0bnvo2xvid"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuntoDeAtaque/HitBox" unique_id=1794589949]
+position = Vector2(-32, -1)
+shape = SubResource("RectangleShape2D_38b8f")

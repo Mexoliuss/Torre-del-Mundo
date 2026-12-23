@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://cbsgiph6y20f7"]
+
+[ext_resource type="Texture2D" uid="uid://beqll1vuavcvv" path="res://entidades/enemigos/dummy/Sprites/Archer_Idle.png" id="1_7x56u"]
+[ext_resource type="Script" uid="uid://ccksgoee35c05" path="res://entidades/enemigos/dummy/dummy.gd" id="1_tyfnl"]
+[ext_resource type="Script" uid="uid://4gwtpxnoh62i" path="res://componentes/health_component.gd" id="1_u1kpa"]
+[ext_resource type="Script" uid="uid://deaoobwiacd4v" path="res://componentes/hurtbox.gd" id="2_7x56u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tyfnl"]
+atlas = ExtResource("1_7x56u")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o32lb"]
+atlas = ExtResource("1_7x56u")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2isui"]
+atlas = ExtResource("1_7x56u")
+region = Rect2(384, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xgh73"]
+atlas = ExtResource("1_7x56u")
+region = Rect2(576, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hm781"]
+atlas = ExtResource("1_7x56u")
+region = Rect2(768, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vo3e2"]
+atlas = ExtResource("1_7x56u")
+region = Rect2(960, 0, 192, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u1kpa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tyfnl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o32lb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2isui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xgh73")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hm781")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vo3e2")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 7.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_58epi"]
+radius = 30.016663
+
+[node name="Dummy" type="Node2D" unique_id=1175212775]
+script = ExtResource("1_tyfnl")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=868850399]
+sprite_frames = SubResource("SpriteFrames_u1kpa")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=832250394]
+script = ExtResource("1_u1kpa")
+metadata/_custom_type_script = "uid://4gwtpxnoh62i"
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=1153915744 node_paths=PackedStringArray("health")]
+position = Vector2(3, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_7x56u")
+health = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://deaoobwiacd4v"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=732183178]
+shape = SubResource("CircleShape2D_58epi")

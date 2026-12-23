@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://6twa5u48likc" path="res://test/world_test.gd" id="1_2ok24"]
 [ext_resource type="Resource" uid="uid://cto2tbjmrwikt" path="res://data/items/itemPrueba1.tres" id="2_utu8p"]
 [ext_resource type="Resource" uid="uid://dqn8g2w7ukk38" path="res://data/items/itemPrueba2.tres" id="3_wct38"]
+[ext_resource type="PackedScene" uid="uid://cbsgiph6y20f7" path="res://entidades/enemigos/dummy/dummy.tscn" id="5_wct38"]
 
 [node name="WorldTest" type="Node2D" unique_id=1907321190]
 script = ExtResource("1_2ok24")
@@ -16,12 +17,21 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -1000.0
-offset_top = -500.0
-offset_right = 1000.0
-offset_bottom = 500.0
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.45764607, 0.4160306, 0.06613122, 1)
 
 [node name="Jugador" parent="." unique_id=923909016 instance=ExtResource("1_1lugb")]
+
+[node name="Dummy1" parent="." unique_id=1175212775 instance=ExtResource("5_wct38")]
+position = Vector2(-423, -178)
+
+[node name="Dummy2" parent="." unique_id=1411033855 instance=ExtResource("5_wct38")]
+position = Vector2(336, -80)
+
+[node name="Dummy3" parent="." unique_id=176978144 instance=ExtResource("5_wct38")]
+position = Vector2(-210, 172)
