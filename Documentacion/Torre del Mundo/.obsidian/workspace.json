@@ -4,35 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "ecd1283c0693b37f",
+        "id": "de20cff8b64a8cd7",
         "type": "tabs",
         "children": [
           {
-            "id": "2c8da16f8ac152dd",
+            "id": "34ca9efa0d01fde6",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Escalado de mundo.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Escalado de mundo"
-            }
-          },
-          {
-            "id": "d267a5b3caab8eb4",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Sistema de Combate.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Sistema de Combate"
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Vista gráfica"
             }
           }
         ]
@@ -199,16 +181,17 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "2c8da16f8ac152dd",
+  "active": "34ca9efa0d01fde6",
   "lastOpenFiles": [
+    "Prototipado de enemigos.md",
     "Sistema de Combate.md",
-    "Items.md",
+    "Prototipo.md",
     "Escalado de mundo.md",
+    "Items.md",
     "Torre.md",
     "GameState e inventario.md",
     "Tareas.md",
     "Referencias.md",
-    "Prototipo.md",
     "Mundo.md",
     "Jugador.md",
     "Concepto.md",
