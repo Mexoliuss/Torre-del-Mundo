@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://cfj1sj2j8xo8u" path="res://entidades/jugador/sprites/Walk_left.png" id="4_2rudo"]
 [ext_resource type="Texture2D" uid="uid://ccflbxvh41fu0" path="res://entidades/jugador/sprites/Walk_right.png" id="5_r0ul3"]
 [ext_resource type="Script" uid="uid://wk0bnvo2xvid" path="res://componentes/hitbox.gd" id="6_2rudo"]
+[ext_resource type="Script" uid="uid://4gwtpxnoh62i" path="res://componentes/health_component.gd" id="9_s2aq0"]
+[ext_resource type="Script" uid="uid://deaoobwiacd4v" path="res://componentes/hurtbox.gd" id="10_rsx3y"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8wl50"]
 atlas = ExtResource("2_deohb")
@@ -301,7 +303,11 @@ height = 32.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_38b8f"]
 size = Vector2(50.5, 41.5)
 
-[node name="Jugador" type="CharacterBody2D" unique_id=923909016]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_58epi"]
+radius = 32.0
+height = 76.0
+
+[node name="Jugador" type="CharacterBody2D" unique_id=923909016 groups=["jugador"]]
 script = ExtResource("1_vvei2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2111959983]
@@ -328,3 +334,19 @@ metadata/_custom_type_script = "uid://wk0bnvo2xvid"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PuntoDeAtaque/HitBox" unique_id=1794589949]
 position = Vector2(37.75, -8.75)
 shape = SubResource("RectangleShape2D_38b8f")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1870967307]
+script = ExtResource("9_s2aq0")
+metadata/_custom_type_script = "uid://4gwtpxnoh62i"
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=2081379284 node_paths=PackedStringArray("health")]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("10_rsx3y")
+health = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://deaoobwiacd4v"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1603793102]
+position = Vector2(-6, 1)
+shape = SubResource("CapsuleShape2D_58epi")

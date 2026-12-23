@@ -16,6 +16,40 @@
               "icon": "lucide-git-fork",
               "title": "Vista gráfica"
             }
+          },
+          {
+            "id": "37d82b9a509c653e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Arquero.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Arquero"
+            }
+          },
+          {
+            "id": "d6815f366e808004",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Flecha (proyectiles).md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Flecha (proyectiles)"
+            }
           }
         ]
       }
@@ -183,6 +217,9 @@
   },
   "active": "34ca9efa0d01fde6",
   "lastOpenFiles": [
+    "Arquero.md",
+    "Flecha (proyectiles).md",
+    "Enemigos.md",
     "Prototipado de enemigos.md",
     "Sistema de Combate.md",
     "Prototipo.md",

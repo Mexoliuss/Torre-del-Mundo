@@ -23,6 +23,10 @@ GameState="*uid://56qa6dojwklq"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+jugador=""
+
 [input]
 
 move_right={

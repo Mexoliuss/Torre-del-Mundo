@@ -5,6 +5,7 @@ extends CharacterBody2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var attack_pivot: Node2D = $PuntoDeAtaque
 @onready var attack_hitbox: HitBox = $PuntoDeAtaque/HitBox
+@onready var health: HealthComponent = $HealthComponent
 
 const HIT_START_FRAME := 2 #primer cuadro con daño activo
 const HIT_END_FRAME := 3 # Ultimo cuadro con daño activo
@@ -14,6 +15,8 @@ var facing: String = "right"
 var is_attacking := false
 
 func _ready() -> void:
+	health.damaged.connect(func(amount): print("Jugador recibió ", amount, " | vida: ", health.current_health))
+	health.died.connect(func(): print("Jugador muerto"))
 	sprite.frame_changed.connect(_on_frame_changed)
 	sprite.animation_finished.connect(_on_animation_finished)
 
