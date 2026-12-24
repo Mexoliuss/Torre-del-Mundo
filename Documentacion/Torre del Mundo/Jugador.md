@@ -5,6 +5,7 @@ Personaje controlado por el jugador. Escena res://entidades/jugador/jugador.tscn
 	Jugador (CharacterBody2D)       ← script jugador.gd
 	├── AnimatedSprite2D
 	├── CollisionShape2D            ← cubre solo los pies
+	|_ slotArma
 	└── Camera2D
 
 **Movimiento**

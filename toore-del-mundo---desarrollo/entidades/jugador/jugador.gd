@@ -1,11 +1,11 @@
 extends CharacterBody2D
 
 @export var speed: float = 100.0
+@export var starting_weapon: WeaponData
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var attack_pivot: Node2D = $PuntoDeAtaque
-@onready var attack_hitbox: HitBox = $PuntoDeAtaque/HitBox
 @onready var health: HealthComponent = $HealthComponent
+@onready var weapon_slot: Node2D = $slotArma
 
 const HIT_START_FRAME := 2 #primer cuadro con daño activo
 const HIT_END_FRAME := 3 # Ultimo cuadro con daño activo
@@ -13,12 +13,27 @@ const ATTACK_MOVE_FACTOR := 0.0 # 0 = quieto al atacar, 0.3 = se mueve lento
 
 var facing: String = "right"
 var is_attacking := false
+var weapon: Weapon
 
 func _ready() -> void:
 	health.damaged.connect(func(amount): print("Jugador recibió ", amount, " | vida: ", health.current_health))
 	health.died.connect(func(): print("Jugador muerto"))
-	sprite.frame_changed.connect(_on_frame_changed)
+	sprite.animation_changed.connect(_sync_weapon)
+	sprite.frame_changed.connect(_sync_weapon)
 	sprite.animation_finished.connect(_on_animation_finished)
+	if starting_weapon:
+		equip(starting_weapon)
+
+func equip(data: WeaponData) -> void:
+	if weapon:
+		weapon.queue_free()
+		weapon = null
+	if data == null or data.weapon_scene == null:
+		return
+	weapon = data.weapon_scene.instantiate() as Weapon
+	weapon_slot.add_child(weapon)
+	weapon.setup(data)
+	_sync_weapon()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("Attack_base") and not is_attacking:
@@ -26,20 +41,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 func _attack() -> void:
 	##print("1. Ataque disparado")
+	if weapon == null:
+		return
 	is_attacking = true
-	var side := "left" if facing == "left" else "right"
-	attack_pivot.scale.x = -1.0 if side == "left" else 1.0
-	sprite.play("Attack_" + side)
+	sprite.play(weapon.attack_type + "_" + facing)
+	
+func _sync_weapon() -> void:
+	if weapon:
+		weapon.sync(sprite.animation, sprite.frame)
 	
 func _on_frame_changed() -> void:
 	if not is_attacking:
 		return
-	var active := sprite.frame >= HIT_START_FRAME and sprite.frame <= HIT_END_FRAME
-	attack_hitbox.set_deferred("monitoring", active)
 
 func _on_animation_finished() -> void:
 	if sprite.animation.begins_with("Attack_"):
-		attack_hitbox.set_deferred("monitoring", false)
 		is_attacking = false
 
 func _physics_process(_delta: float) -> void:

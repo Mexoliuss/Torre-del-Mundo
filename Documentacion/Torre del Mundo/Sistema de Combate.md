@@ -66,10 +66,7 @@ Regla: cada área vive en **su capa** y tiene como **máscara** la capa de lo qu
 Configuración de las hitboxes: *Monitoring* y *Monitorable* desactivados por defecto. Monitoring se activa solo durante el golpe. En las hurtboxes, *Monitoring* desactivado (solo necesitan ser detectadas).
 
 **Ataque del jugador**
-* Acción de input: *attack*.
-* El nodo *PuntoDeAtaque* (con la HitBox como hijo) se espeja según el lado al que mira el jugador, así el golpe sale hacia ese lado.
-* La hitbox se activa 0.15 s durante el golpe, más 0.25 de enfriamiento antes de poder atacar de nuevo.
-* Valores provisorios, a ajustar al sincronizar con la animación de ataque.
+* [[Armas]].
 
 **Escena de prueba**
 *dummy.tscn*: muñeco de práctica con *HealthComponent* (vida 50) y HurtBox. Es descartable; se reemplaza por enemigos reales.

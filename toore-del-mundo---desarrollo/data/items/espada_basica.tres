@@ -1,3 +1,11 @@
-[gd_resource type="Resource" format=3 uid="uid://x7adw1oavmxs"]
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://x7adw1oavmxs"]
+
+[ext_resource type="Script" uid="uid://vhrrdh3jtqqt" path="res://data/weapon_data.gd" id="1_hquqa"]
+[ext_resource type="PackedScene" uid="uid://dky7et1w2onde" path="res://entidades/Armas/espadas/espada.tscn" id="2_f5b0u"]
 
 [resource]
+script = ExtResource("1_hquqa")
+weapon_scene = ExtResource("2_f5b0u")
+id = &"100"
+display_name = "Espada Básica"
+metadata/_custom_type_script = "uid://vhrrdh3jtqqt"
