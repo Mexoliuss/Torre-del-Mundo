@@ -46,8 +46,11 @@ func _attack() -> void:
 	##print("1. Ataque disparado")
 	if weapon == null:
 		return
+	var anim := weapon.attack_type + "_" + facing
+	if not sprite.sprite_frames.has_animation(anim):
+		return
 	is_attacking = true
-	sprite.play(weapon.attack_type + "_" + facing)
+	sprite.play(anim)
 	
 func _sync_weapon() -> void:
 	if weapon:
@@ -58,8 +61,7 @@ func _on_frame_changed() -> void:
 		return
 
 func _on_animation_finished() -> void:
-	if sprite.animation.begins_with("Attack_"):
-		is_attacking = false
+	is_attacking = false
 
 func _physics_process(_delta: float) -> void:
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")

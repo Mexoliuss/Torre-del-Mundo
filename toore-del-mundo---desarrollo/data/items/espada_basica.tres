@@ -8,4 +8,5 @@ script = ExtResource("1_hquqa")
 weapon_scene = ExtResource("2_f5b0u")
 id = &"100"
 display_name = "Espada Básica"
+descripcion = "Hola marcos!"
 metadata/_custom_type_script = "uid://vhrrdh3jtqqt"

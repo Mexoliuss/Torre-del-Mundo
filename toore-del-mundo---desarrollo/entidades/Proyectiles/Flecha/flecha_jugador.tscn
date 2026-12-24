@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dvhdqtmqog5n7"]
+
+[ext_resource type="PackedScene" uid="uid://dwv1eva7cqfmu" path="res://entidades/Proyectiles/Flecha/flecha.tscn" id="1_xrdgr"]
+
+[node name="Flecha" unique_id=382648843 instance=ExtResource("1_xrdgr")]
+
+[node name="HitBox" parent="." index="1" unique_id=1345929877]
+collision_layer = 8
+collision_mask = 5

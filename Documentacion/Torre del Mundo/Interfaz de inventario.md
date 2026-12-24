@@ -68,3 +68,39 @@ flowchart LR
 *jugador.gd* (ver [[Armas]]).
 * *starting_weapon* es solo el valor inicial. Al arrancar se copia a *GameState.equipped_weapon*.
 * Escucha *weapon_equipped* y llama a *equip()*. Al recargar la escena, vuelve a equipar lo que tenía.
+
+**Decisiones**
+* **Un solo tipo de slot** (*InventorySlot*) sirve para todas las casillas y para el slot equipado.
+* El slot muestra el nombre si el item no tiene ícono, para poder probar la interfaz sin arte.
+* El inventario **pausa el juego**, por eso el nodo tiene *Process Mode: Always*; si no, se pausaría a sí mismo y no se podría cerrar.
+* La interfaz **no guarda datos**: siempre lee de *GameState*.
+
+**Problemas encontrados**
+	[!warning] Layout Mode deshabilitado bajo un *CanvasLayer*. Un *Control* que es hijo directo de un *CanvasLayer* tiene el Layout Mode desbloqueado en el inspector, por lo que anclajes y Grow Direction no se pueden configurar. Solución: intercalar un *Control* raíz (*Raiz*), llevarlo a pantalla completa por código en *_ready( )* con *set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT*), y centrar el panel con un *CenterContainer*.
+
+| **Síntoma**                             | **Causa probable**                                                          |
+| :-------------------------------------- | --------------------------------------------------------------------------- |
+| Error por *slot_scene* nulo             | Dalta asignar *Slot Scene* en el Inspector                                  |
+| *Node not found* con %                  | El nodo no tiene activado el nombre único                                   |
+| El panel no se cierra                   | Falta *Process Mode: Always* en el *CanvasLayer*                            |
+| El clic en un arma no hace nada         | El item no es *WeaponData*, o *weapon_scene* no está asignado en el *.tres* |
+| El slot equipado aparece vació al abrir | *starting_weapon* sin asignar en el jugador                                 |
+| Panel corrido o con tamaño 0            | Falta la línea de *Full Rect* en *_Ready( )* o el preset en *Centrar*       |
+
+**Limitaciones actuales**
+* La cuadrícula muestra solo los **primeros 10 tipos de item**. Los demás existen en el inventario pero no tienen casilla.
+* El orden sigue el de entrada al inventario. Al equipar un arma, su casilla se elimina y la anterior aparece al final.
+* Equipar una arma idéntica a la ya equipada no produce ningún cambio visible.
+
+**Pendiente**
+- [ ] Decidir qué pasa con más de 10 tipos de items (tope, paginación o grilla más grande).
+- [ ] Ordenar o agrupar items por tipo.
+- [ ] Íconos para los items.
+- [ ] Probar el cambio de arma con una segunda arma distinta.
+
+**Relacionado**
+* [[GameState e inventario]].
+* [[Items]].
+* [[Armas]].
+* [[Jugador]].
+

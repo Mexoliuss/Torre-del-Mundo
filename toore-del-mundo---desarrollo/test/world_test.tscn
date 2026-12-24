@@ -8,13 +8,14 @@
 [ext_resource type="PackedScene" uid="uid://cbsgiph6y20f7" path="res://entidades/enemigos/dummy/dummy.tscn" id="5_wct38"]
 [ext_resource type="Resource" uid="uid://x7adw1oavmxs" path="res://data/items/espada_basica.tres" id="5_ytcj4"]
 [ext_resource type="PackedScene" uid="uid://dyvdxprb8a2ts" path="res://entidades/enemigos/Archer/archer.tscn" id="6_y5qp1"]
+[ext_resource type="Resource" uid="uid://dx20eca02sddu" path="res://data/items/arco_basico.tres" id="6_ytcj4"]
 [ext_resource type="PackedScene" uid="uid://bl155jiaeesu4" path="res://ui_ux/inventario/inventario_ui.tscn" id="7_0mvj0"]
 
 [node name="WorldTest" type="Node2D" unique_id=1907321190]
 script = ExtResource("1_2ok24")
 item_a = ExtResource("2_utu8p")
 item_b = ExtResource("3_wct38")
-starter_items = Array[ExtResource("4_r4qap")]([ExtResource("5_ytcj4"), ExtResource("2_utu8p"), ExtResource("3_wct38")])
+starter_items = Array[ExtResource("4_r4qap")]([ExtResource("5_ytcj4"), ExtResource("2_utu8p"), ExtResource("3_wct38"), ExtResource("6_ytcj4")])
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=299760292]
 anchors_preset = 8

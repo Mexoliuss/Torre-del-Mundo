@@ -4,16 +4,26 @@
     "type": "split",
     "children": [
       {
-        "id": "1b846297b135be7a",
+        "id": "dbf9277497c63f2e",
         "type": "tabs",
         "children": [
           {
-            "id": "9a5a96d1cfb7b36b",
+            "id": "544753e3e238465b",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Vista gráfica"
+            }
+          },
+          {
+            "id": "42dc35a45057e531",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Interfaz de inventario.md",
+                "file": "Arco.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,10 +31,11 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Interfaz de inventario"
+              "title": "Arco"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -188,8 +199,9 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "9a5a96d1cfb7b36b",
+  "active": "42dc35a45057e531",
   "lastOpenFiles": [
+    "Arco.md",
     "Interfaz de inventario.md",
     "Torre.md",
     "Tareas.md",
