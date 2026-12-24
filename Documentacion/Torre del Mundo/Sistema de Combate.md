@@ -77,11 +77,11 @@ Configuración de las hitboxes: *Monitoring* y *Monitorable* desactivados por de
 	[!warning] Script sin adjuntar. Un script con la lógica correcta no hace nada si no está adjunto al nodo raíz de la escena. Se detectó con *dummy.gd*, que no estaba adjunto al *Dummy*.
 
 **Pendiente**
-- [ ] Animación de ataque sincronizada con la hitbox (en curso).
+- [x] Animación de ataque sincronizada con la hitbox (en curso).
 - [ ] Animación de daño en el enemigo (hit reaction).
 - [ ] Retroceso al recibir un golpe.
-- [ ] Daño del jugador definido por arma y nivel de mundo.
-- [ ] HitBox y HurtBox del jugador (para que los enemigos le hagan daño).
+- [x] Daño del jugador definido por arma y nivel de mundo.
+- [x] HitBox y HurtBox del jugador (para que los enemigos le hagan daño).
 - [ ] Invulnerabilidad breve tras recibir daño.
 - [ ] Esquivar.
 

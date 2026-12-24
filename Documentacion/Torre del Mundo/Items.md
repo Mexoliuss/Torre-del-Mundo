@@ -62,7 +62,7 @@ Descripción breve.
 (vacía por ahora)
 
 **Pendiente**
-- [ ] Campos específicos de armas (daño base, nivel de mejora, nivel máximo).
+- [x] Campos específicos de armas (daño base, nivel de mejora, nivel máximo).
 - [ ] Rareza.
 - [ ] Apilado máximo por item.
 - [ ] Valor de trueque.

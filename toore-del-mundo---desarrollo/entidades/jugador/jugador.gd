@@ -21,8 +21,11 @@ func _ready() -> void:
 	sprite.animation_changed.connect(_sync_weapon)
 	sprite.frame_changed.connect(_sync_weapon)
 	sprite.animation_finished.connect(_on_animation_finished)
-	if starting_weapon:
-		equip(starting_weapon)
+	GameState.weapon_equipped.connect(equip)
+	
+	if GameState.equipped_weapon == null:
+		GameState.equipped_weapon = starting_weapon
+	equip(GameState.equipped_weapon)
 
 func equip(data: WeaponData) -> void:
 	if weapon:

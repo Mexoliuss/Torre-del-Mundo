@@ -4,17 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "ced1c87c87ca8509",
+        "id": "1b846297b135be7a",
         "type": "tabs",
         "children": [
           {
-            "id": "7f557d2ac7148d3f",
+            "id": "9a5a96d1cfb7b36b",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Vista gráfica"
+              "type": "markdown",
+              "state": {
+                "file": "Interfaz de inventario.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Interfaz de inventario"
             }
           }
         ]
@@ -181,26 +188,27 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "7f557d2ac7148d3f",
+  "active": "9a5a96d1cfb7b36b",
   "lastOpenFiles": [
-    "Jugador.md",
-    "Sistema de Combate.md",
-    "Armas.md",
-    "Arquero.md",
-    "Flecha (proyectiles).md",
-    "Enemigos.md",
-    "Prototipado de enemigos.md",
-    "Prototipo.md",
-    "Escalado de mundo.md",
-    "Items.md",
+    "Interfaz de inventario.md",
     "Torre.md",
-    "GameState e inventario.md",
     "Tareas.md",
-    "Referencias.md",
+    "Sistema de Combate.md",
+    "Prototipo.md",
+    "Prototipado de enemigos.md",
     "Mundo.md",
+    "Mecánicas.md",
+    "Jugador.md",
+    "Items.md",
+    "GameState e inventario.md",
+    "Flecha (proyectiles).md",
+    "Escalado de mundo.md",
+    "Enemigos.md",
     "Concepto.md",
     "Assets y licencias.md",
-    "Mecánicas.md",
+    "Arquero.md",
+    "Armas.md",
+    "Referencias.md",
     "Sin título.canvas",
     "Sin nombre",
     "protagonista.md",

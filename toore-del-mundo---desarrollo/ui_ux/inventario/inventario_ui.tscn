@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bl155jiaeesu4"]
+
+[ext_resource type="Script" uid="uid://3tr0b47lsmh" path="res://ui_ux/inventario/inventario_ui.gd" id="1_r4ht7"]
+[ext_resource type="PackedScene" uid="uid://xtxrhheoho3s" path="res://ui_ux/inventario/inventory_slot.tscn" id="2_1rdam"]
+
+[node name="InventarioUi" type="CanvasLayer" unique_id=1317485837]
+process_mode = 3
+layer = 10
+script = ExtResource("1_r4ht7")
+slot_scene = ExtResource("2_1rdam")
+
+[node name="Raiz" type="Control" parent="." unique_id=1142925464]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Centrar" type="CenterContainer" parent="Raiz" unique_id=1979378874]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Raiz/Centrar" unique_id=1723725269]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Raiz/Centrar/Panel" unique_id=1263047755]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBox" type="HBoxContainer" parent="Raiz/Centrar/Panel/Margin" unique_id=418112841]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="ColEquipada" type="VBoxContainer" parent="Raiz/Centrar/Panel/Margin/HBox" unique_id=306984514]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Raiz/Centrar/Panel/Margin/HBox/ColEquipada" unique_id=1885050136]
+layout_mode = 2
+text = "Arma equipada"
+
+[node name="EquippedSlot" parent="Raiz/Centrar/Panel/Margin/HBox/ColEquipada" unique_id=1524741613 instance=ExtResource("2_1rdam")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ColObjetos" type="VBoxContainer" parent="Raiz/Centrar/Panel/Margin/HBox" unique_id=1550533957]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Raiz/Centrar/Panel/Margin/HBox/ColObjetos" unique_id=129173290]
+layout_mode = 2
+text = "Objetos"
+
+[node name="Grid" type="GridContainer" parent="Raiz/Centrar/Panel/Margin/HBox/ColObjetos" unique_id=1450126493]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 5

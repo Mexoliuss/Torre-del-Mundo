@@ -37,7 +37,7 @@ Personaje controlado por el jugador. Escena res://entidades/jugador/jugador.tscn
 
 **Pendiente**
 - [ ] Stats base: vida, daño, defensa.
-- [ ] Ataque básico.
+- [x] Ataque básico.
 - [ ] Esquiva
 - [ ] Inventario ([[Items]]).
 - [ ] Animación de ataque y daño.

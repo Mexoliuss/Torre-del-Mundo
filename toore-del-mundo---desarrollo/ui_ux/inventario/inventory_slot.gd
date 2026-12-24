@@ -1,0 +1,29 @@
+class_name InventorySlot
+extends Button
+
+signal slot_pressed(item: ItemData)
+
+@onready var amount_label: Label = %Cantidad
+
+var item: ItemData
+
+func _ready() -> void:
+	pressed.connect(_on_pressed)
+	
+	
+func set_item(new_item: ItemData, amount: int = 0) -> void:
+	item = new_item
+	if item == null:
+		icon = null
+		text = ""
+		tooltip_text = ""
+		amount_label.text = ""
+		return
+	icon = item.icon
+	text = "" if item.icon else item.display_name
+	tooltip_text = "%s\n%s" % [item.display_name, item.descripcion]
+	amount_label.text = "x%d" % amount if amount > 1 else ""
+
+func _on_pressed() -> void:
+	if item:
+		slot_pressed.emit(item)
