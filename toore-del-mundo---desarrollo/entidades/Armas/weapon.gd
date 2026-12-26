@@ -14,10 +14,21 @@ var data: WeaponData
 
 func setup(weapon_data: WeaponData) -> void:
 	data = weapon_data
+	GameState.weapon_upgraded.connect(_on_weapon_upgraded)
+	_apply_damage()
 	if hitbox:
-		hitbox.damage = weapon_data.base_damage
 		hitbox.set_deferred("monitoring", false)
 
+func get_damage() -> int:
+	return data.get_damage(GameState.get_weapon_level(data))
+
+func _apply_damage() -> void:
+	if hitbox:
+		hitbox.damage = get_damage()
+		
+func _on_weapon_upgraded(upgraded:WeaponData, _level: int) -> void:
+	if upgraded == data:
+		_apply_damage()
 
 # El jugador llama a esto cada vez que cambia su animación o su cuadro.
 func sync(anim: StringName, frame: int) -> void:

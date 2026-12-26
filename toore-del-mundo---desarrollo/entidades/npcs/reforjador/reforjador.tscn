@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://qnw43g0rxhcp"]
+
+[ext_resource type="Script" uid="uid://cqr075d5frtde" path="res://entidades/npcs/reforger.gd" id="1_dmyr2"]
+[ext_resource type="Texture2D" uid="uid://bbi8xdyv2qyhi" path="res://entidades/npcs/reforjador/Sprites/Idle.png" id="2_dmyr2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xx48j"]
+atlas = ExtResource("2_dmyr2")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uelpt"]
+atlas = ExtResource("2_dmyr2")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipgfp"]
+atlas = ExtResource("2_dmyr2")
+region = Rect2(384, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxb2o"]
+atlas = ExtResource("2_dmyr2")
+region = Rect2(576, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lqqwq"]
+atlas = ExtResource("2_dmyr2")
+region = Rect2(768, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hmuon"]
+atlas = ExtResource("2_dmyr2")
+region = Rect2(960, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hft24"]
+atlas = ExtResource("2_dmyr2")
+region = Rect2(1152, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfema"]
+atlas = ExtResource("2_dmyr2")
+region = Rect2(1344, 0, 192, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_njw77"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xx48j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uelpt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipgfp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxb2o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lqqwq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hmuon")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hft24")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vfema")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_njw77"]
+radius = 21.023796
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_if8cp"]
+
+[node name="Reforjador" type="StaticBody2D" unique_id=1598086076]
+collision_mask = 0
+script = ExtResource("1_dmyr2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=681997227]
+sprite_frames = SubResource("SpriteFrames_njw77")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1017406789]
+position = Vector2(0, 25)
+shape = SubResource("CircleShape2D_njw77")
+
+[node name="ZonaInteraccion" type="Area2D" parent="." unique_id=1968116180]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaInteraccion" unique_id=2107206014]
+scale = Vector2(12, 12)
+shape = SubResource("CircleShape2D_if8cp")
+
+[node name="Aviso" type="Label" parent="." unique_id=2080729333]
+offset_right = 40.0
+offset_bottom = 23.0

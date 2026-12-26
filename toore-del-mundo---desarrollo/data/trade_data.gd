@@ -11,8 +11,11 @@ func can_afford(inventory: Inventario) -> bool:
 			return false
 	return true
 	
+func is_owned_weapon() -> bool:
+	return result is WeaponData and GameState.owns_weapon(result)
+	
 func execute(inventory: Inventario) -> bool:
-	if result == null or not can_afford(inventory):
+	if result == null or is_owned_weapon() or not can_afford(inventory):
 		return false
 	for cost in costs:
 		inventory.remove(cost.item, cost.amount)

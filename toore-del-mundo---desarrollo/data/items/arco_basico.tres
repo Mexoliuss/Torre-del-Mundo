@@ -2,11 +2,72 @@
 
 [ext_resource type="Script" uid="uid://vhrrdh3jtqqt" path="res://data/weapon_data.gd" id="1_jawfm"]
 [ext_resource type="PackedScene" uid="uid://dndcj6xhkhen6" path="res://entidades/Armas/Arcos/arco.tscn" id="2_57lxa"]
+[ext_resource type="Script" uid="uid://d3lxxayh3psot" path="res://data/upgrade_step.gd" id="2_pd2ls"]
+[ext_resource type="Script" uid="uid://bb6ra2r8q2hev" path="res://data/item_cost.gd" id="3_133ot"]
+[ext_resource type="Resource" uid="uid://cto2tbjmrwikt" path="res://data/items/itemPrueba1.tres" id="4_0lxa2"]
+[ext_resource type="Resource" uid="uid://dqn8g2w7ukk38" path="res://data/items/itemPrueba2.tres" id="5_133ot"]
+
+[sub_resource type="Resource" id="Resource_ow0lh"]
+script = ExtResource("3_133ot")
+item = ExtResource("4_0lxa2")
+amount = 3
+metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
+
+[sub_resource type="Resource" id="Resource_ncf71"]
+script = ExtResource("2_pd2ls")
+costs = Array[ExtResource("3_133ot")]([SubResource("Resource_ow0lh")])
+metadata/_custom_type_script = "uid://d3lxxayh3psot"
+
+[sub_resource type="Resource" id="Resource_ceswq"]
+script = ExtResource("3_133ot")
+item = ExtResource("4_0lxa2")
+amount = 5
+metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
+
+[sub_resource type="Resource" id="Resource_ugflt"]
+script = ExtResource("2_pd2ls")
+costs = Array[ExtResource("3_133ot")]([SubResource("Resource_ceswq")])
+metadata/_custom_type_script = "uid://d3lxxayh3psot"
+
+[sub_resource type="Resource" id="Resource_qhwcv"]
+script = ExtResource("3_133ot")
+item = ExtResource("4_0lxa2")
+amount = 4
+metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
+
+[sub_resource type="Resource" id="Resource_pd2ls"]
+script = ExtResource("3_133ot")
+item = ExtResource("5_133ot")
+amount = 3
+metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
+
+[sub_resource type="Resource" id="Resource_avb4v"]
+script = ExtResource("2_pd2ls")
+costs = Array[ExtResource("3_133ot")]([SubResource("Resource_qhwcv"), SubResource("Resource_pd2ls")])
+metadata/_custom_type_script = "uid://d3lxxayh3psot"
+
+[sub_resource type="Resource" id="Resource_133ot"]
+script = ExtResource("3_133ot")
+item = ExtResource("4_0lxa2")
+amount = 6
+metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
+
+[sub_resource type="Resource" id="Resource_kfino"]
+script = ExtResource("3_133ot")
+item = ExtResource("5_133ot")
+amount = 5
+metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
+
+[sub_resource type="Resource" id="Resource_0lxa2"]
+script = ExtResource("2_pd2ls")
+costs = Array[ExtResource("3_133ot")]([SubResource("Resource_133ot"), SubResource("Resource_kfino")])
+metadata/_custom_type_script = "uid://d3lxxayh3psot"
 
 [resource]
 script = ExtResource("1_jawfm")
 weapon_scene = ExtResource("2_57lxa")
 base_damage = 8
+upgrade_steps = Array[ExtResource("2_pd2ls")]([SubResource("Resource_ncf71"), SubResource("Resource_ugflt"), SubResource("Resource_avb4v"), SubResource("Resource_0lxa2")])
 id = &"arco_basico"
 display_name = "Arco básico"
 metadata/_custom_type_script = "uid://vhrrdh3jtqqt"

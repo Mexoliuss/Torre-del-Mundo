@@ -47,4 +47,6 @@ func refresh() -> void:
 		label.add_theme_color_override("font_color",
 				COLOR_ENOUGH if have >= cost.amount else COLOR_MISSING)
 		costs_box.add_child(label)
-	buy_button.disabled = not trade.can_afford(GameState.inventory)
+	var owned := trade.is_owned_weapon()
+	buy_button.text = "Comprado" if owned else "Comprar"
+	buy_button.disabled = owned or not trade.can_afford(GameState.inventory)

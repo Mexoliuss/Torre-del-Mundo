@@ -10,13 +10,35 @@
 [ext_resource type="PackedScene" uid="uid://dyvdxprb8a2ts" path="res://entidades/enemigos/Archer/archer.tscn" id="6_y5qp1"]
 [ext_resource type="PackedScene" uid="uid://bl155jiaeesu4" path="res://ui_ux/inventario/inventario_ui.tscn" id="7_0mvj0"]
 [ext_resource type="PackedScene" uid="uid://n8bhkosuu2b2" path="res://entidades/npcs/vendedor/vendedor.tscn" id="10_7i3b7"]
+[ext_resource type="PackedScene" uid="uid://qnw43g0rxhcp" path="res://entidades/npcs/reforjador/reforjador.tscn" id="10_fum70"]
 [ext_resource type="PackedScene" uid="uid://cwvj8vlpo6lsl" path="res://ui_ux/tienda/tienda_ui.tscn" id="12_fum70"]
+[ext_resource type="PackedScene" uid="uid://buwx1te60118a" path="res://ui_ux/mejoras/mejoras_ui.tscn" id="13_gqdj5"]
+
+[sub_resource type="Resource" id="Resource_tmgs5"]
+script = ExtResource("4_r4qap")
+metadata/_custom_type_script = "uid://c6fgy61h1phd5"
+
+[sub_resource type="Resource" id="Resource_lhrog"]
+script = ExtResource("4_r4qap")
+metadata/_custom_type_script = "uid://c6fgy61h1phd5"
+
+[sub_resource type="Resource" id="Resource_fum70"]
+script = ExtResource("4_r4qap")
+id = &"001"
+display_name = "A"
+metadata/_custom_type_script = "uid://c6fgy61h1phd5"
+
+[sub_resource type="Resource" id="Resource_gqdj5"]
+script = ExtResource("4_r4qap")
+id = &"002"
+display_name = "B"
+metadata/_custom_type_script = "uid://c6fgy61h1phd5"
 
 [node name="WorldTest" type="Node2D" unique_id=1907321190]
 script = ExtResource("1_2ok24")
-item_a = ExtResource("2_utu8p")
-item_b = ExtResource("3_wct38")
-starter_items = Array[ExtResource("4_r4qap")]([ExtResource("5_ytcj4"), ExtResource("2_utu8p"), ExtResource("3_wct38")])
+item_a = SubResource("Resource_tmgs5")
+item_b = SubResource("Resource_lhrog")
+starter_items = Array[ExtResource("4_r4qap")]([ExtResource("5_ytcj4"), SubResource("Resource_fum70"), SubResource("Resource_gqdj5"), ExtResource("2_utu8p"), ExtResource("2_utu8p"), ExtResource("3_wct38"), ExtResource("3_wct38")])
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=299760292]
 anchors_preset = 8
@@ -27,7 +49,7 @@ anchor_bottom = 0.5
 offset_left = -500.0
 offset_top = -250.0
 offset_right = 500.0
-offset_bottom = 250.0
+offset_bottom = 750.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.45764607, 0.4160306, 0.06613122, 1)
@@ -46,6 +68,11 @@ position = Vector2(-377, 167)
 [node name="Vendedor" parent="." unique_id=1598086076 instance=ExtResource("10_7i3b7")]
 position = Vector2(443, 190)
 
+[node name="Reforjador" parent="." unique_id=2001158593 instance=ExtResource("10_fum70")]
+position = Vector2(2, 534)
+
 [node name="InventarioUi" parent="." unique_id=1317485837 instance=ExtResource("7_0mvj0")]
 
 [node name="TiendaUi" parent="." unique_id=1879416372 instance=ExtResource("12_fum70")]
+
+[node name="MejorasUi" parent="." unique_id=725390565 instance=ExtResource("13_gqdj5")]

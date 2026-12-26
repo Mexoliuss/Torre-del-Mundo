@@ -26,4 +26,4 @@ func _shoot(direction: Vector2) -> void:
 	var arrow := projectile_scene.instantiate()
 	get_tree().current_scene.add_child(arrow)
 	arrow.global_position = muzzle.global_position
-	arrow.setup(direction, data.base_damage)
+	arrow.setup(direction, get_damage())
