@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://yb1i8ovkk86y"]
+
+[ext_resource type="Script" uid="uid://dm5lhvvp1aupb" path="res://ui_ux/tienda/trade_row.gd" id="1_g2fsl"]
+
+[node name="TradeRow" type="PanelContainer" unique_id=776829864]
+script = ExtResource("1_g2fsl")
+
+[node name="HBox" type="HBoxContainer" parent="." unique_id=686986385]
+layout_mode = 2
+
+[node name="Icono" type="TextureRect" parent="HBox" unique_id=914325110]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="HBox" unique_id=2044094392]
+layout_mode = 2
+
+[node name="Nombre" type="Label" parent="HBox/Info" unique_id=1960372512]
+layout_mode = 2
+
+[node name="Costos" type="HBoxContainer" parent="HBox/Info" unique_id=1026743361]
+layout_mode = 2
+
+[node name="Comprar" type="Button" parent="HBox" unique_id=1032001975]
+layout_mode = 2

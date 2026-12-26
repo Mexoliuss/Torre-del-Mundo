@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://n8bhkosuu2b2"]
+
+[ext_resource type="Script" uid="uid://btmspqsrvnahm" path="res://entidades/npcs/vendor.gd" id="1_if8cp"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_njw77"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_if8cp"]
+
+[node name="Vendedor" type="StaticBody2D" unique_id=1598086076]
+collision_mask = 0
+script = ExtResource("1_if8cp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=681997227]
+sprite_frames = SubResource("SpriteFrames_njw77")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1017406789]
+
+[node name="ZonaInteraccion" type="Area2D" parent="." unique_id=1968116180]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaInteraccion" unique_id=2107206014]
+scale = Vector2(48, 48)
+shape = SubResource("CircleShape2D_if8cp")
+
+[node name="Aviso" type="Label" parent="." unique_id=2080729333]
+offset_right = 40.0
+offset_bottom = 23.0

@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cwvj8vlpo6lsl"]
+
+[ext_resource type="Script" uid="uid://uhqhft6gvbaf" path="res://ui_ux/tienda/tienda_ui.gd" id="1_sqif4"]
+[ext_resource type="PackedScene" uid="uid://yb1i8ovkk86y" path="res://ui_ux/tienda/trade_row.tscn" id="2_nh0jl"]
+
+[node name="TiendaUi" type="CanvasLayer" unique_id=1879416372]
+process_mode = 3
+layer = 11
+script = ExtResource("1_sqif4")
+row_scene = ExtResource("2_nh0jl")
+
+[node name="Raiz" type="Control" parent="." unique_id=756666936]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Centrar" type="CenterContainer" parent="Raiz" unique_id=72461780]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Raiz/Centrar" unique_id=2131666459]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Raiz/Centrar/Panel" unique_id=263452881]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Raiz/Centrar/Panel/Margin" unique_id=835385064]
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="Raiz/Centrar/Panel/Margin/VBox" unique_id=1220714589]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Raiz/Centrar/Panel/Margin/VBox" unique_id=296106045]
+custom_minimum_size = Vector2(460, 280)
+layout_mode = 2
+
+[node name="Lista" type="VBoxContainer" parent="Raiz/Centrar/Panel/Margin/VBox/Scroll" unique_id=753991051]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Cerrar" type="Button" parent="Raiz/Centrar/Panel/Margin/VBox" unique_id=306145553]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cerrar"

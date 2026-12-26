@@ -26,8 +26,9 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("consultar_inventario") \
-			or (visible and event.is_action_pressed("ui_cancel")):
+	var wants_toggle := event.is_action_pressed("consultar_inventario") \
+			and (visible or not get_tree().paused)
+	if wants_toggle or (visible and event.is_action_pressed("ui_cancel")):
 		_toggle()
 		get_viewport().set_input_as_handled()
 
