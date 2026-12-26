@@ -8,7 +8,7 @@ const COLOR_MISSING := Color("e0605e")  # rojo: falta
 
 @onready var icon_rect: TextureRect = %Icono
 @onready var name_label: Label = %Nombre
-@onready var costs_box: HBoxContainer = %Costos
+@onready var costs_box: HFlowContainer = %Costos
 @onready var buy_button: Button = %Comprar
 
 var trade: TradeData
@@ -30,7 +30,7 @@ func setup(new_trade: TradeData) -> void:
 	if weapon:
 		title += "  ·  Daño %d" % weapon.base_damage
 	name_label.text = title
-	tooltip_text = trade.result.description
+	tooltip_text = trade.result.descripcion
 	refresh()
 
 

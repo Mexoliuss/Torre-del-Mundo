@@ -44,6 +44,7 @@ layout_mode = 2
 [node name="Scroll" type="ScrollContainer" parent="Raiz/Centrar/Panel/Margin/VBox" unique_id=296106045]
 custom_minimum_size = Vector2(460, 280)
 layout_mode = 2
+horizontal_scroll_mode = 0
 
 [node name="Lista" type="VBoxContainer" parent="Raiz/Centrar/Panel/Margin/VBox/Scroll" unique_id=753991051]
 unique_name_in_owner = true
