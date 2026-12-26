@@ -16,26 +16,8 @@
               "icon": "lucide-git-fork",
               "title": "Vista gráfica"
             }
-          },
-          {
-            "id": "42dc35a45057e531",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Arco.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Arco"
-            }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -199,7 +181,7 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "42dc35a45057e531",
+  "active": "544753e3e238465b",
   "lastOpenFiles": [
     "Arco.md",
     "Interfaz de inventario.md",
