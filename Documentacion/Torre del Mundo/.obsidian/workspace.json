@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "dbf9277497c63f2e",
+        "id": "af024aef475ad1a2",
         "type": "tabs",
         "children": [
           {
-            "id": "544753e3e238465b",
+            "id": "761d7f07848ee36a",
             "type": "leaf",
             "state": {
               "type": "graph",
@@ -181,8 +181,11 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "544753e3e238465b",
+  "active": "761d7f07848ee36a",
   "lastOpenFiles": [
+    "Mejoras de armas.md",
+    "Tienda.md",
+    "Aldeanos.md",
     "Arco.md",
     "Interfaz de inventario.md",
     "Torre.md",
