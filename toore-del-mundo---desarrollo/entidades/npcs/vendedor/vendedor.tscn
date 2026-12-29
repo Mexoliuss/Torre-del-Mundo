@@ -86,5 +86,6 @@ scale = Vector2(12, 12)
 shape = SubResource("CircleShape2D_if8cp")
 
 [node name="Aviso" type="Label" parent="." unique_id=2080729333]
+offset_top = -59.0
 offset_right = 40.0
-offset_bottom = 23.0
+offset_bottom = -36.0

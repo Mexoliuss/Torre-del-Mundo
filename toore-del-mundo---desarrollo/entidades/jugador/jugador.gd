@@ -6,18 +6,28 @@ extends CharacterBody2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health: HealthComponent = $HealthComponent
 @onready var weapon_slot: Node2D = $slotArma
+@onready var hurtbox: HurtBox = $HurtBox
 
 const HIT_START_FRAME := 2 #primer cuadro con daño activo
 const HIT_END_FRAME := 3 # Ultimo cuadro con daño activo
 const ATTACK_MOVE_FACTOR := 0.0 # 0 = quieto al atacar, 0.3 = se mueve lento
+const HURT_ANIM := "Hurt"
+const DEATH_ANIM := "Death"
+const KNOCKBACK_SPEED := 140.0
+const KNOCKBACK_DECAY := 600.0
 
 var facing: String = "right"
 var is_attacking := false
 var weapon: Weapon
+var is_hurt := false
+var is_dead := false
+var knockback := Vector2.ZERO
+var hit_direction := Vector2.ZERO
 
 func _ready() -> void:
-	health.damaged.connect(func(amount): print("Jugador recibió ", amount, " | vida: ", health.current_health))
-	health.died.connect(func(): print("Jugador muerto"))
+	hurtbox.hit_received.connect(_on_hit_received)
+	health.damaged.connect(_on_damaged)
+	health.died.connect(_on_died)
 	sprite.animation_changed.connect(_sync_weapon)
 	sprite.frame_changed.connect(_sync_weapon)
 	sprite.animation_finished.connect(_on_animation_finished)
@@ -39,6 +49,9 @@ func equip(data: WeaponData) -> void:
 	_sync_weapon()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_hurt or is_dead:
+		return
+	
 	if event.is_action_pressed("Attack_base") and not is_attacking:
 		_attack()
 		
@@ -61,9 +74,19 @@ func _on_frame_changed() -> void:
 		return
 
 func _on_animation_finished() -> void:
+	if is_dead:
+		return
+	if is_hurt:
+		is_hurt = false
+		hurtbox.invulnerable = false
 	is_attacking = false
 
 func _physics_process(_delta: float) -> void:
+	if is_hurt or is_dead:
+		velocity = knockback
+		knockback = knockback.move_toward(Vector2.ZERO, KNOCKBACK_DECAY * _delta)
+		move_and_slide()
+		return
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var factor := ATTACK_MOVE_FACTOR if is_attacking else 1.0
 	velocity = direction * speed * factor
@@ -86,6 +109,29 @@ func _update_animation(direction: Vector2) -> void:
 	var prefix := "Walk_" if moving else "Idle_"
 	_play(prefix + facing)
 
+func _on_hit_received(hitbox: HitBox) -> void:
+	hit_direction = (global_position - hitbox.get_source_position()).normalized()
+	if hit_direction == Vector2.ZERO:
+		hit_direction = Vector2.LEFT if facing == "right" else Vector2.RIGHT
+
+
+func _on_damaged(_amount: int) -> void:
+	if health.is_dead():
+		return   # si el golpe mata, se encarga _on_died
+	is_hurt = true
+	is_attacking = false
+	hurtbox.invulnerable = true
+	knockback = hit_direction * KNOCKBACK_SPEED
+	sprite.play("%s_%s" % [HURT_ANIM, facing])
+
+
+func _on_died() -> void:
+	is_dead = true
+	is_hurt = false
+	is_attacking = false
+	hurtbox.invulnerable = true
+	knockback = hit_direction * KNOCKBACK_SPEED
+	sprite.play("%s_%s" % [DEATH_ANIM, facing])
 
 func _play(anim: String) -> void:
 	if sprite.animation != anim:
