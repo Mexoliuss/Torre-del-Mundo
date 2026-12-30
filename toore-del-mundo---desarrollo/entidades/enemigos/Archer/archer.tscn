@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c4u37fuhb7ttx" path="res://entidades/enemigos/Archer/Sprites/Idle_left.png" id="2_6bk27"]
 [ext_resource type="Texture2D" uid="uid://bna5dwinuceer" path="res://entidades/enemigos/Archer/Sprites/Attack_left.png" id="2_83clh"]
 [ext_resource type="PackedScene" uid="uid://dwv1eva7cqfmu" path="res://entidades/Proyectiles/Flecha/flecha.tscn" id="2_jrbh3"]
+[ext_resource type="Resource" uid="uid://bvgv5jw3i6pr3" path="res://data/enemies/arquero.tres" id="3_4yult"]
 [ext_resource type="Texture2D" uid="uid://by0qo838egcax" path="res://entidades/enemigos/Archer/Sprites/Idle_right.png" id="3_fxj2f"]
 [ext_resource type="Texture2D" uid="uid://dbt158vp74r0j" path="res://entidades/enemigos/Archer/Sprites/Attack_right.png" id="3_hlxyb"]
 [ext_resource type="Script" uid="uid://4gwtpxnoh62i" path="res://componentes/health_component.gd" id="3_i4oed"]
@@ -12,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://bshqlaengqhfi" path="res://entidades/enemigos/Archer/Sprites/Death_right.png" id="6_sgr0c"]
 [ext_resource type="Texture2D" uid="uid://brsfid2cdnifo" path="res://entidades/enemigos/Archer/Sprites/Hurt_left.png" id="7_cxffr"]
 [ext_resource type="Texture2D" uid="uid://cyussp062me1c" path="res://entidades/enemigos/Archer/Sprites/Hurt_right.png" id="8_4yult"]
+[ext_resource type="Script" uid="uid://772evjaqqvg6" path="res://componentes/loot_dropper.gd" id="13_sgr0c"]
+[ext_resource type="PackedScene" uid="uid://ka4koh7nqlbl" path="res://entidades/drops/loot_drop.tscn" id="15_3cfif"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ugi3u"]
 atlas = ExtResource("2_83clh")
@@ -370,7 +373,7 @@ radius = 30.016663
 [node name="archer" type="Node2D" unique_id=1175212775]
 script = ExtResource("1_181q3")
 arrow_scene = ExtResource("2_jrbh3")
-detection_range = 350.0
+data = ExtResource("3_4yult")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=868850399]
 sprite_frames = SubResource("SpriteFrames_u1kpa")
@@ -396,3 +399,8 @@ metadata/_custom_type_script = "uid://deaoobwiacd4v"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=732183178]
 position = Vector2(-2, 1)
 shape = SubResource("CircleShape2D_58epi")
+
+[node name="LootDropper" type="Node" parent="." unique_id=1526820483]
+script = ExtResource("13_sgr0c")
+drop_scene = ExtResource("15_3cfif")
+metadata/_custom_type_script = "uid://772evjaqqvg6"

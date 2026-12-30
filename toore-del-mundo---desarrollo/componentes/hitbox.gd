@@ -1,6 +1,7 @@
 class_name HitBox
 extends Area2D
 
+@export var effect: StatusEffectData
 @export var damage: int = 10
 
 func _ready() -> void:

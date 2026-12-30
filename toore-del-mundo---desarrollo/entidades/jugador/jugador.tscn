@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://dtv22gjjtbdjj" path="res://entidades/jugador/sprites/Shoot_right.png" id="8_ow0e5"]
 [ext_resource type="Script" uid="uid://4gwtpxnoh62i" path="res://componentes/health_component.gd" id="9_s2aq0"]
 [ext_resource type="Script" uid="uid://deaoobwiacd4v" path="res://componentes/hurtbox.gd" id="10_rsx3y"]
+[ext_resource type="Script" uid="uid://bkxvx6bonreli" path="res://componentes/status_effect_data.gd" id="17_281kt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8wl50"]
 atlas = ExtResource("2_deohb")
@@ -585,14 +586,20 @@ shape = SubResource("CapsuleShape2D_utu8p")
 script = ExtResource("9_s2aq0")
 metadata/_custom_type_script = "uid://4gwtpxnoh62i"
 
-[node name="HurtBox" type="Area2D" parent="." unique_id=2081379284 node_paths=PackedStringArray("health")]
+[node name="HurtBox" type="Area2D" parent="." unique_id=2081379284 node_paths=PackedStringArray("health", "status")]
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("10_rsx3y")
 health = NodePath("../HealthComponent")
+status = NodePath("../StatusComponent")
 metadata/_custom_type_script = "uid://deaoobwiacd4v"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1603793102]
 position = Vector2(-6, 1)
 shape = SubResource("CapsuleShape2D_58epi")
+
+[node name="StatusComponent" type="Node" parent="." unique_id=2024689469 node_paths=PackedStringArray("health")]
+script = ExtResource("17_281kt")
+health = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://bkxvx6bonreli"

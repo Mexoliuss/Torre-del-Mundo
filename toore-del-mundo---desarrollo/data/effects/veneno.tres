@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="StatusEffectData" format=3 uid="uid://djldc4lsiym2"]
+
+[ext_resource type="Script" uid="uid://cirq5jpmqmpsr" path="res://data/status_effect_data.gd" id="1_m2v45"]
+
+[resource]
+script = ExtResource("1_m2v45")
+id = &"500"
+display_name = "Veneno"
+metadata/_custom_type_script = "uid://cirq5jpmqmpsr"

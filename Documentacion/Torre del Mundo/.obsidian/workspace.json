@@ -4,17 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "af024aef475ad1a2",
+        "id": "6e932911d7cc079a",
         "type": "tabs",
         "children": [
           {
-            "id": "761d7f07848ee36a",
+            "id": "1435dd56998e0307",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Vista gráfica"
+              "type": "markdown",
+              "state": {
+                "file": "Base de Datos de los objetos, enemigos, efectos, etc.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Base de Datos de los objetos, enemigos, efectos, etc"
             }
           }
         ]
@@ -181,15 +188,22 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "761d7f07848ee36a",
+  "active": "1435dd56998e0307",
   "lastOpenFiles": [
+    "Base de Datos de los objetos, enemigos, efectos, etc.md",
+    "Sin título.base",
+    "Sin título.canvas",
+    "Assets y licencias.md",
+    "HUD.md",
+    "Drops de enemigos.md",
+    "Tareas.md",
+    "Daño y muerte.md",
     "Mejoras de armas.md",
     "Tienda.md",
     "Aldeanos.md",
     "Arco.md",
     "Interfaz de inventario.md",
     "Torre.md",
-    "Tareas.md",
     "Sistema de Combate.md",
     "Prototipo.md",
     "Prototipado de enemigos.md",
@@ -202,15 +216,7 @@
     "Escalado de mundo.md",
     "Enemigos.md",
     "Concepto.md",
-    "Assets y licencias.md",
     "Arquero.md",
-    "Armas.md",
-    "Referencias.md",
-    "Sin título.canvas",
-    "Sin nombre",
-    "protagonista.md",
-    "Sin título.base",
-    "Bienvenido.md",
-    "cree un enlace.md"
+    "Sin nombre"
   ]
 }

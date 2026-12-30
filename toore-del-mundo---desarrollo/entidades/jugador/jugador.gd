@@ -7,6 +7,7 @@ extends CharacterBody2D
 @onready var health: HealthComponent = $HealthComponent
 @onready var weapon_slot: Node2D = $slotArma
 @onready var hurtbox: HurtBox = $HurtBox
+@onready var status: StatusComponent = $StatusComponent
 
 const HIT_START_FRAME := 2 #primer cuadro con daño activo
 const HIT_END_FRAME := 3 # Ultimo cuadro con daño activo
@@ -32,6 +33,8 @@ func _ready() -> void:
 	sprite.frame_changed.connect(_sync_weapon)
 	sprite.animation_finished.connect(_on_animation_finished)
 	GameState.weapon_equipped.connect(equip)
+	status.effect_started.connect(func(effect): modulate = effect.tint)
+	status.effect_ended.connect(func(_effect): modulate = Color.WHITE)
 	
 	if GameState.equipped_weapon == null:
 		GameState.equipped_weapon = starting_weapon

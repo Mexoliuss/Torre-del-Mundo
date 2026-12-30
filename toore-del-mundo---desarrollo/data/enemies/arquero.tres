@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://bvgv5jw3i6pr3"]
+
+[ext_resource type="Resource" uid="uid://cm354k8olersp" path="res://data/loot/loot_arquero.tres" id="1_dtc7u"]
+[ext_resource type="Script" uid="uid://147rpbkgncdi" path="res://data/enemy_data.gd" id="1_ub7bc"]
+
+[resource]
+script = ExtResource("1_ub7bc")
+id = &"1000"
+display_name = "Arquero"
+max_health = 100
+loot_table = ExtResource("1_dtc7u")
+metadata/_custom_type_script = "uid://147rpbkgncdi"

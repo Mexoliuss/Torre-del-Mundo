@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://cm354k8olersp"]
+
+[ext_resource type="Script" uid="uid://be1vqgnj5xlgi" path="res://data/drop_entry.gd" id="1_2o3nj"]
+[ext_resource type="Resource" uid="uid://cto2tbjmrwikt" path="res://data/items/GotaAgua.tres" id="2_1ggf4"]
+[ext_resource type="Script" uid="uid://myx50s644sjv" path="res://data/loot_table.gd" id="2_naxcw"]
+[ext_resource type="Resource" uid="uid://dqn8g2w7ukk38" path="res://data/items/PequeñaLlama.tres" id="3_7uraw"]
+[ext_resource type="Resource" uid="uid://dx20eca02sddu" path="res://data/items/arco_basico.tres" id="4_7uraw"]
+
+[sub_resource type="Resource" id="Resource_ugflt"]
+script = ExtResource("1_2o3nj")
+item = ExtResource("2_1ggf4")
+chance = 0.8
+max_amount = 5
+bonus_amount_per_level = 1
+metadata/_custom_type_script = "uid://be1vqgnj5xlgi"
+
+[sub_resource type="Resource" id="Resource_ceswq"]
+script = ExtResource("1_2o3nj")
+item = ExtResource("3_7uraw")
+chance = 0.9
+max_amount = 5
+chance_per_level = 0.05
+metadata/_custom_type_script = "uid://be1vqgnj5xlgi"
+
+[sub_resource type="Resource" id="Resource_fum70"]
+script = ExtResource("1_2o3nj")
+item = ExtResource("4_7uraw")
+chance = 0.2
+min_world_level = 3
+chance_per_level = 0.05
+metadata/_custom_type_script = "uid://be1vqgnj5xlgi"
+
+[resource]
+script = ExtResource("2_naxcw")
+entries = Array[ExtResource("1_2o3nj")]([SubResource("Resource_ugflt"), SubResource("Resource_ceswq"), SubResource("Resource_fum70")])
+metadata/_custom_type_script = "uid://myx50s644sjv"

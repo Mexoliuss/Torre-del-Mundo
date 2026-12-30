@@ -17,13 +17,12 @@ func set_max_health(value: int) -> void:
 	current_health = value
 	health_changed.emit(current_health, max_health)
 	
-func take_damage(amount: int) -> void:
-	##print("4. take_damage | daño: ", amount, " | vida: ", current_health, " | max: ", max_health)
+func take_damage(amount: int, silent: bool = false) -> void:
 	if is_dead():
 		return
-	
 	current_health = maxi(current_health - amount, 0)
-	damaged.emit(amount)
+	if not silent:
+		damaged.emit(amount)
 	health_changed.emit(current_health, max_health)
 	if current_health == 0:
 		died.emit()

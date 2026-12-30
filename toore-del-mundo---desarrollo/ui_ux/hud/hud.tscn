@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dm4o1p1nu3gnb"]
+
+[ext_resource type="Script" uid="uid://cyryqo8mw6p72" path="res://ui_ux/hud/hud.gd" id="1_flwcf"]
+
+[node name="Hud" type="CanvasLayer" unique_id=383283307]
+layer = 5
+script = ExtResource("1_flwcf")
+
+[node name="Raiz" type="Control" parent="." unique_id=2007503565]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="Esquina" type="MarginContainer" parent="Raiz" unique_id=1666292809]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Filas" type="VBoxContainer" parent="Raiz/Esquina" unique_id=1239527616]
+layout_mode = 2
+
+[node name="BarraVida" type="ProgressBar" parent="Raiz/Esquina/Filas" unique_id=1460597247]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 20)
+layout_mode = 2
+show_percentage = false
+
+[node name="Texto" type="Label" parent="Raiz/Esquina/Filas/BarraVida" unique_id=968582686]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+vertical_alignment = 1

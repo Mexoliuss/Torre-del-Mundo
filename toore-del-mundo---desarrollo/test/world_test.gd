@@ -1,17 +1,21 @@
 extends Node2D
 
-@export var item_a: ItemData
-@export var item_b: ItemData
 @export var starter_items: Array[ItemData]
+@export var test_poison: StatusEffectData
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_F3:
+		var player := get_tree().get_first_node_in_group("jugador")
+		player.get_node("StatusComponent").apply(test_poison)
+#func _unhandled_input(event: InputEvent) -> void:
+	#if event is InputEventKey and event.pressed and event.keycode == KEY_F2:
+		#GameState.complete_floor()
+		#print("Nivel de mundo: ", GameState.world_level)
 
 func _ready() -> void:
 	GameState.inventory.changed.connect(_on_inventory_changed)
 	GameState.world_level_changed.connect(func(lvl): print("Nivel de mundo: ", lvl))
-
-	GameState.inventory.add(item_a, 5)
-	GameState.inventory.add(item_b, 2)
-	print("¿Puedo gastar 3 de A? ", GameState.inventory.remove(item_a, 3))
-	print("¿Puedo gastar 9 de B? ", GameState.inventory.remove(item_b, 9))
 
 	GameState.complete_floor()
 	print("Vida base 100 → ", GameState.scale_stat(100.0))

@@ -1,15 +1,16 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://x7adw1oavmxs"]
 
 [ext_resource type="Script" uid="uid://vhrrdh3jtqqt" path="res://data/weapon_data.gd" id="1_hquqa"]
+[ext_resource type="Texture2D" uid="uid://dstn1vgenoxh2" path="res://entidades/drops/Sprites/espada_base.png" id="1_ow0lh"]
 [ext_resource type="Script" uid="uid://d3lxxayh3psot" path="res://data/upgrade_step.gd" id="2_2scus"]
 [ext_resource type="PackedScene" uid="uid://dky7et1w2onde" path="res://entidades/Armas/espadas/espada.tscn" id="2_f5b0u"]
 [ext_resource type="Script" uid="uid://bb6ra2r8q2hev" path="res://data/item_cost.gd" id="3_ncf71"]
-[ext_resource type="Resource" uid="uid://cto2tbjmrwikt" path="res://data/items/itemPrueba1.tres" id="4_ow0lh"]
-[ext_resource type="Resource" uid="uid://dqn8g2w7ukk38" path="res://data/items/itemPrueba2.tres" id="5_ncf71"]
+[ext_resource type="Resource" uid="uid://cto2tbjmrwikt" path="res://data/items/GotaAgua.tres" id="5_ow0lh"]
+[ext_resource type="Resource" uid="uid://dqn8g2w7ukk38" path="res://data/items/PequeñaLlama.tres" id="6_ugflt"]
 
 [sub_resource type="Resource" id="Resource_fum70"]
 script = ExtResource("3_ncf71")
-item = ExtResource("4_ow0lh")
+item = ExtResource("5_ow0lh")
 amount = 3
 metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
 
@@ -20,7 +21,7 @@ metadata/_custom_type_script = "uid://d3lxxayh3psot"
 
 [sub_resource type="Resource" id="Resource_ceswq"]
 script = ExtResource("3_ncf71")
-item = ExtResource("4_ow0lh")
+item = ExtResource("5_ow0lh")
 amount = 5
 metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
 
@@ -31,13 +32,13 @@ metadata/_custom_type_script = "uid://d3lxxayh3psot"
 
 [sub_resource type="Resource" id="Resource_ncf71"]
 script = ExtResource("3_ncf71")
-item = ExtResource("4_ow0lh")
+item = ExtResource("5_ow0lh")
 amount = 4
 metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
 
 [sub_resource type="Resource" id="Resource_ow0lh"]
 script = ExtResource("3_ncf71")
-item = ExtResource("5_ncf71")
+item = ExtResource("6_ugflt")
 amount = 3
 metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
 
@@ -48,13 +49,13 @@ metadata/_custom_type_script = "uid://d3lxxayh3psot"
 
 [sub_resource type="Resource" id="Resource_6sjp6"]
 script = ExtResource("3_ncf71")
-item = ExtResource("4_ow0lh")
+item = ExtResource("5_ow0lh")
 amount = 6
 metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
 
 [sub_resource type="Resource" id="Resource_ogsde"]
 script = ExtResource("3_ncf71")
-item = ExtResource("5_ncf71")
+item = ExtResource("6_ugflt")
 amount = 5
 metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
 
@@ -69,5 +70,6 @@ weapon_scene = ExtResource("2_f5b0u")
 upgrade_steps = Array[ExtResource("2_2scus")]([SubResource("Resource_7i3b7"), SubResource("Resource_ugflt"), SubResource("Resource_2scus"), SubResource("Resource_h0y1u")])
 id = &"100"
 display_name = "Espada Básica"
-descripcion = "Hola marcos!"
+descripcion = "Intentemoslo... una vez más!"
+icon = ExtResource("1_ow0lh")
 metadata/_custom_type_script = "uid://vhrrdh3jtqqt"
