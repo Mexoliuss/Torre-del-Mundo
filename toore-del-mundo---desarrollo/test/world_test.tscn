@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://dm4o1p1nu3gnb" path="res://ui_ux/hud/hud.tscn" id="13_fum70"]
 [ext_resource type="PackedScene" uid="uid://buwx1te60118a" path="res://ui_ux/mejoras/mejoras_ui.tscn" id="13_gqdj5"]
 [ext_resource type="PackedScene" uid="uid://cbshdfqij50wm" path="res://entidades/enemigos/guerrero/guerrero.tscn" id="14_gqdj5"]
+[ext_resource type="PackedScene" uid="uid://72glk5sekpt2" path="res://entidades/enemigos/sapo/sapo.tscn" id="15_tmgs5"]
 
 [node name="WorldTest" type="Node2D" unique_id=1907321190]
 script = ExtResource("1_2ok24")
@@ -42,6 +43,9 @@ position = Vector2(428, -165)
 [node name="archer2" parent="." unique_id=1330779449 instance=ExtResource("6_y5qp1")]
 position = Vector2(-377, 167)
 
+[node name="Guerrero" parent="." unique_id=767761734 instance=ExtResource("14_gqdj5")]
+position = Vector2(-449, -190)
+
 [node name="Vendedor" parent="." unique_id=1598086076 instance=ExtResource("10_7i3b7")]
 position = Vector2(443, 190)
 
@@ -56,5 +60,5 @@ position = Vector2(2, 534)
 
 [node name="Hud" parent="." unique_id=383283307 instance=ExtResource("13_fum70")]
 
-[node name="Guerrero" parent="." unique_id=767761734 instance=ExtResource("14_gqdj5")]
-position = Vector2(-449, -190)
+[node name="Sapo" parent="." unique_id=734216082 instance=ExtResource("15_tmgs5")]
+position = Vector2(-414, 651)

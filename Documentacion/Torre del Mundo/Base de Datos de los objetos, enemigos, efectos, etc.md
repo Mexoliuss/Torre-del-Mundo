@@ -10,4 +10,5 @@
 | ...    | ...           | ...                    | ...                                       |
 | 1000   | Arquero       | Enemigo                | 8 de daño base; rango de 200 px           |
 | 1001   | Guerrero      | Enemigo                | 8 de daño base; det: 400px, att: 28px     |
-| ...    | ...           | ...                    | ...                                       |
+| 1002   | Sapo          | Enemigo                | ...                                       |
+|        |               |                        |                                           |

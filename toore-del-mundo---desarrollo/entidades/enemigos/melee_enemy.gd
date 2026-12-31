@@ -3,6 +3,7 @@ extends Enemy
 
 @export var hit_start_frame: int = 2   # primer cuadro con daño activo
 @export var hit_end_frame: int = 4     # último cuadro con daño activo
+@export var eight_directions: bool = true   # false: solo izquierda y derecha
 
 @onready var attack_pivot: Node2D = $PuntoDeAtaque
 @onready var hitbox: HitBox = $PuntoDeAtaque/HitBox
@@ -17,8 +18,19 @@ func _ready() -> void:
 
 
 func _start_attack() -> void:
-	super()
-	attack_pivot.scale.x = -1.0 if facing == "left" else 1.0
+	var target := _get_player()
+	if target == null:
+		return
+	var to_player := target.global_position - global_position
+	var index := _direction_index(to_player, eight_directions)
+
+	attack_pivot.rotation = index * PI / 4.0   # la hitbox apunta hacia donde se ataca
+	is_attacking = true
+
+	var anim := "%s_%s" % [ANIM_ATTACK, DIR_NAMES[index]]
+	if not sprite.sprite_frames.has_animation(anim):
+		anim = "%s_%s" % [ANIM_ATTACK, facing]   # sin versión diagonal, usa izquierda o derecha
+	sprite.play(anim)
 
 
 func _on_attack_frame(frame: int) -> void:

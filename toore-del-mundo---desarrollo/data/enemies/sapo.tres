@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://cu2bhldtqkl5e"]
+
+[ext_resource type="Resource" uid="uid://du0fhenfg3cve" path="res://data/loot/loot_sapo.tres" id="1_3sjbg"]
+[ext_resource type="Script" uid="uid://147rpbkgncdi" path="res://data/enemy_data.gd" id="1_ysbrj"]
+
+[resource]
+script = ExtResource("1_ysbrj")
+id = &"1002"
+display_name = "Sapo"
+max_health = 25
+attack_damage = 4
+move_speed = 45.0
+detection_range = 400.0
+attack_cooldown = 2.0
+attack_range = 150.0
+loot_table = ExtResource("1_3sjbg")
+metadata/_custom_type_script = "uid://147rpbkgncdi"

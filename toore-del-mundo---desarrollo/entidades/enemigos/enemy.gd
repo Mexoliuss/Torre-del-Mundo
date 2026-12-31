@@ -7,10 +7,19 @@ const ANIM_WALK := "Walk"
 const ANIM_ATTACK := "Attack"
 const ANIM_HURT := "Hurt"
 const ANIM_DEATH := "Death"
-
 const KNOCKBACK_SPEED := 140.0
 const KNOCKBACK_DECAY := 600.0
 const LOSE_RANGE_FACTOR := 1.5   # una vez que te persigue, te pierde a 1.5x el rango
+const DIR_NAMES: Array[String] = [
+	"right", "down_right", "down", "down_left",
+	"left", "up_left", "up", "up_right",
+]
+
+# Devuelve 0 a 7, en el sentido de las agujas del reloj desde la derecha.
+func _direction_index(dir: Vector2, eight: bool) -> int:
+	if not eight:
+		return 4 if dir.x < 0.0 else 0
+	return posmod(roundi(dir.angle() / (PI / 4.0)), 8)
 
 @export var data: EnemyData
 
@@ -92,7 +101,7 @@ func _think() -> void:
 			_play(ANIM_IDLE)
 	else:
 		velocity = to_player.normalized() * data.move_speed
-		_play(ANIM_WALK)
+		_play(ANIM_WALK if data.move_speed > 0.0 else ANIM_IDLE)
 	move_and_slide()
 
 

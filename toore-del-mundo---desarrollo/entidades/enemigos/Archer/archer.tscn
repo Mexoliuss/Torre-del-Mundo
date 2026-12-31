@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dyvdxprb8a2ts"]
 
-[ext_resource type="Script" uid="uid://dn8c1ga5fr3dd" path="res://entidades/enemigos/Archer/archer.gd" id="1_181q3"]
+[ext_resource type="Script" uid="uid://cxgh517888vit" path="res://entidades/enemigos/ranged_enemy.gd" id="1_cxffr"]
 [ext_resource type="Texture2D" uid="uid://c4u37fuhb7ttx" path="res://entidades/enemigos/Archer/Sprites/Idle_left.png" id="2_6bk27"]
 [ext_resource type="Texture2D" uid="uid://bna5dwinuceer" path="res://entidades/enemigos/Archer/Sprites/Attack_left.png" id="2_83clh"]
 [ext_resource type="PackedScene" uid="uid://dwv1eva7cqfmu" path="res://entidades/Proyectiles/Flecha/flecha.tscn" id="2_jrbh3"]
@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://bshqlaengqhfi" path="res://entidades/enemigos/Archer/Sprites/Death_right.png" id="6_sgr0c"]
 [ext_resource type="Texture2D" uid="uid://brsfid2cdnifo" path="res://entidades/enemigos/Archer/Sprites/Hurt_left.png" id="7_cxffr"]
 [ext_resource type="Texture2D" uid="uid://cyussp062me1c" path="res://entidades/enemigos/Archer/Sprites/Hurt_right.png" id="8_4yult"]
+[ext_resource type="Script" uid="uid://bkxvx6bonreli" path="res://componentes/status_effect_data.gd" id="13_cxffr"]
 [ext_resource type="Script" uid="uid://772evjaqqvg6" path="res://componentes/loot_dropper.gd" id="13_sgr0c"]
 [ext_resource type="PackedScene" uid="uid://ka4koh7nqlbl" path="res://entidades/drops/loot_drop.tscn" id="15_3cfif"]
 
@@ -370,14 +371,19 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_58epi"]
 radius = 30.016663
 
-[node name="archer" type="Node2D" unique_id=1175212775]
-script = ExtResource("1_181q3")
-arrow_scene = ExtResource("2_jrbh3")
+[sub_resource type="CircleShape2D" id="CircleShape2D_bu608"]
+radius = 17.0
+
+[node name="archer" type="CharacterBody2D" unique_id=1998447493]
+collision_layer = 32
+script = ExtResource("1_cxffr")
+projectile_scene = ExtResource("2_jrbh3")
+shoot_frame = 5
 data = ExtResource("3_4yult")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=868850399]
 sprite_frames = SubResource("SpriteFrames_u1kpa")
-animation = &"Hurt_left"
+animation = &"Attack_right"
 autoplay = "Idle_right"
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=1002554438]
@@ -387,13 +393,14 @@ position = Vector2(38, -25)
 script = ExtResource("3_i4oed")
 metadata/_custom_type_script = "uid://4gwtpxnoh62i"
 
-[node name="HurtBox" type="Area2D" parent="." unique_id=1153915744 node_paths=PackedStringArray("health")]
+[node name="HurtBox" type="Area2D" parent="." unique_id=1153915744 node_paths=PackedStringArray("health", "status")]
 position = Vector2(3, 0)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
 script = ExtResource("4_uq1fl")
 health = NodePath("../HealthComponent")
+status = NodePath("../StatusComponent")
 metadata/_custom_type_script = "uid://deaoobwiacd4v"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=732183178]
@@ -404,3 +411,12 @@ shape = SubResource("CircleShape2D_58epi")
 script = ExtResource("13_sgr0c")
 drop_scene = ExtResource("15_3cfif")
 metadata/_custom_type_script = "uid://772evjaqqvg6"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1154721609]
+position = Vector2(-1, 27)
+shape = SubResource("CircleShape2D_bu608")
+
+[node name="StatusComponent" type="Node" parent="." unique_id=453572353 node_paths=PackedStringArray("health")]
+script = ExtResource("13_cxffr")
+health = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://bkxvx6bonreli"
