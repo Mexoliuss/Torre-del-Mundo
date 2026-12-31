@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://once6qm76jpn"]
+
+[ext_resource type="Script" uid="uid://147rpbkgncdi" path="res://data/enemy_data.gd" id="1_ifuwr"]
+[ext_resource type="Resource" uid="uid://cm354k8olersp" path="res://data/loot/loot_arquero.tres" id="1_sfo8p"]
+
+[resource]
+script = ExtResource("1_ifuwr")
+id = &"1001"
+display_name = "Guerrero"
+max_health = 120
+attack_damage = 10
+move_speed = 60.0
+detection_range = 400.0
+attack_cooldown = 1.2
+attack_range = 100.0
+loot_table = ExtResource("1_sfo8p")
+metadata/_custom_type_script = "uid://147rpbkgncdi"

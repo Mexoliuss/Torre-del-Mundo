@@ -12,6 +12,7 @@ extends Resource
 @export_group("Comportamiento")
 @export var detection_range: float = 200.0
 @export var attack_cooldown: float = 1.5
+@export var attack_range: float = 28.0
 
 @export_group("Botín")
 @export var loot_table: LootTable

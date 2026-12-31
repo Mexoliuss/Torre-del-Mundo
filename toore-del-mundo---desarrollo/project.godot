@@ -84,6 +84,7 @@ interact={
 2d_physics/layer_3="hurtbox_enemigo"
 2d_physics/layer_4="hitbox_jugador"
 2d_physics/layer_5="hitbox_enemigo"
+2d_physics/layer_6="cuerpo_enemigo"
 
 [physics]
 

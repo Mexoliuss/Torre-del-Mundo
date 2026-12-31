@@ -6,7 +6,6 @@
 [ext_resource type="Resource" uid="uid://dqn8g2w7ukk38" path="res://data/items/PequeñaLlama.tres" id="3_wct38"]
 [ext_resource type="Script" uid="uid://c6fgy61h1phd5" path="res://data/item_data.gd" id="4_r4qap"]
 [ext_resource type="Resource" uid="uid://djldc4lsiym2" path="res://data/effects/veneno.tres" id="5_gqdj5"]
-[ext_resource type="PackedScene" uid="uid://cbsgiph6y20f7" path="res://entidades/enemigos/dummy/dummy.tscn" id="5_wct38"]
 [ext_resource type="PackedScene" uid="uid://dyvdxprb8a2ts" path="res://entidades/enemigos/Archer/archer.tscn" id="6_y5qp1"]
 [ext_resource type="PackedScene" uid="uid://bl155jiaeesu4" path="res://ui_ux/inventario/inventario_ui.tscn" id="7_0mvj0"]
 [ext_resource type="PackedScene" uid="uid://n8bhkosuu2b2" path="res://entidades/npcs/vendedor/vendedor.tscn" id="10_7i3b7"]
@@ -14,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://cwvj8vlpo6lsl" path="res://ui_ux/tienda/tienda_ui.tscn" id="12_fum70"]
 [ext_resource type="PackedScene" uid="uid://dm4o1p1nu3gnb" path="res://ui_ux/hud/hud.tscn" id="13_fum70"]
 [ext_resource type="PackedScene" uid="uid://buwx1te60118a" path="res://ui_ux/mejoras/mejoras_ui.tscn" id="13_gqdj5"]
+[ext_resource type="PackedScene" uid="uid://cbshdfqij50wm" path="res://entidades/enemigos/guerrero/guerrero.tscn" id="14_gqdj5"]
 
 [node name="WorldTest" type="Node2D" unique_id=1907321190]
 script = ExtResource("1_2ok24")
@@ -36,9 +36,6 @@ color = Color(0.45764607, 0.4160306, 0.06613122, 1)
 
 [node name="Jugador" parent="." unique_id=923909016 instance=ExtResource("1_1lugb")]
 
-[node name="Dummy1" parent="." unique_id=1175212775 instance=ExtResource("5_wct38")]
-position = Vector2(-423, -178)
-
 [node name="archer" parent="." unique_id=1114576637 instance=ExtResource("6_y5qp1")]
 position = Vector2(428, -165)
 
@@ -58,3 +55,6 @@ position = Vector2(2, 534)
 [node name="MejorasUi" parent="." unique_id=725390565 instance=ExtResource("13_gqdj5")]
 
 [node name="Hud" parent="." unique_id=383283307 instance=ExtResource("13_fum70")]
+
+[node name="Guerrero" parent="." unique_id=767761734 instance=ExtResource("14_gqdj5")]
+position = Vector2(-449, -190)
