@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="TradeData" format=3 uid="uid://bryw1dnn7hyqp"]
+
+[ext_resource type="Script" uid="uid://bb6ra2r8q2hev" path="res://data/item_cost.gd" id="1_ahelf"]
+[ext_resource type="Resource" uid="uid://cto2tbjmrwikt" path="res://data/items/GotaAgua.tres" id="2_4g721"]
+[ext_resource type="Script" uid="uid://dnwd1vg4rikik" path="res://data/trade_data.gd" id="2_7qc5p"]
+[ext_resource type="Resource" uid="uid://m7pgubju4fig" path="res://data/items/baculo_basico.tres" id="3_6jlgv"]
+[ext_resource type="Resource" uid="uid://dqn8g2w7ukk38" path="res://data/items/PequeñaLlama.tres" id="3_vu560"]
+
+[sub_resource type="Resource" id="Resource_sn41l"]
+script = ExtResource("1_ahelf")
+item = ExtResource("2_4g721")
+amount = 5
+metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
+
+[sub_resource type="Resource" id="Resource_6bt4d"]
+script = ExtResource("1_ahelf")
+item = ExtResource("3_vu560")
+amount = 5
+metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
+
+[resource]
+script = ExtResource("2_7qc5p")
+result = ExtResource("3_6jlgv")
+costs = Array[ExtResource("1_ahelf")]([SubResource("Resource_sn41l"), SubResource("Resource_6bt4d")])
+min_world_level = 2
+metadata/_custom_type_script = "uid://dnwd1vg4rikik"

@@ -28,14 +28,16 @@ El **nivel de mundo** es el único parámetro que escala el contenido del juego 
 * Para cambiar el balance global basta con tocar la constante SCALE_PER_LEVEL.
 
 **Decisiones pendientes**
- - [ ] ¿Escalado lineal o con curva?
- - [ ] ¿Todos los stats escalan igual o cada uno con su propio factor?
- - [ ] ¿Las armas del jugador escalan con la misma fórmula que los monstruos?
+ - [x] ¿Escalado lineal o con curva?
+ - [x] ¿Todos los stats escalan igual o cada uno con su propio factor?
+ - [x] ¿Las armas del jugador escalan con la misma fórmula que los monstruos?
  - [ ] Nivel máximo de mundo.
- - [ ] ¿La fórmula depende del nivel de mundo solo, o también del piso?
+ - [x] ¿La fórmula depende del nivel de mundo solo, o también del piso?
 
 **Relacionado**
 * [[Concepto]].
 * [[Items]].
 * [[Enemigos]].
+* [[Progresión por nivel de mundo]].
+
 

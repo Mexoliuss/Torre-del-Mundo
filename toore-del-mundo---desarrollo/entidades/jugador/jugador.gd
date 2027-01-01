@@ -55,16 +55,18 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_hurt or is_dead:
 		return
 	
-	if event.is_action_pressed("Attack_base") and not is_attacking:
+	if event.is_action_pressed("attack") and not is_attacking:
 		_attack()
 		
 func _attack() -> void:
-	##print("1. Ataque disparado")
 	if weapon == null:
 		return
+	var mouse_position := get_global_mouse_position()
+	facing = "left" if mouse_position.x < global_position.x else "right"
 	var anim := weapon.attack_type + "_" + facing
 	if not sprite.sprite_frames.has_animation(anim):
 		return
+	weapon.aim_at(mouse_position)
 	is_attacking = true
 	sprite.play(anim)
 	

@@ -82,9 +82,12 @@ El sprite del arma **no se reproduce solo**: copia animación y cuadro del jugad
 
 **Armas implementadas**
 
-| **Arma**      | **Tipo de ataque** | **Estado** | **Notas**                   |
-| :------------ | ------------------ | ---------- | --------------------------- |
-| Espada básica | Corte              | Funcional  | Sin sprites propios todavía |
+| **Arma**      | **Tipo de ataque** | **Estado** | **Notas**       |
+| :------------ | ------------------ | ---------- | --------------- |
+| Espada básica | Corte              | Funcional  | Sprites propios |
+| Arco básico   | Disparo            | Funcional  | Sprites propios |
+| Báculo básico | Lanzamiento        | Funcional  | Sprites propios |
+| Lanza básica  | Estocada           | Funcional  | Sprites propios |
 
 **Decisiones**
 * La hitbox **vive en el arma**, no en el jugador. Cada arma puede tener varias hitboxes, proyectiles o efectos propios.

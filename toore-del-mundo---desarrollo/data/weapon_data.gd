@@ -20,3 +20,7 @@ func get_upgrade_costs(level: int) -> Array[ItemCost]:
 		return []
 	return upgrade_steps[level - 1].costs
 	
+func get_upgrade_min_world_level(level: int) -> int:
+	if level < 1 or level > upgrade_steps.size():
+		return 1
+	return upgrade_steps[level - 1].min_world_level

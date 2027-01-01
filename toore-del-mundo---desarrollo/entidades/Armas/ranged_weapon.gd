@@ -20,10 +20,12 @@ func _process_attack(anim: StringName, frame: int, attacking: bool) -> void:
 		_shoot(Vector2.LEFT if facing_left else Vector2.RIGHT)
 
 
-func _shoot(direction: Vector2) -> void:
+func _shoot(fallback: Vector2) -> void:
 	if projectile_scene == null:
 		return
-	var arrow := projectile_scene.instantiate()
-	get_tree().current_scene.add_child(arrow)
-	arrow.global_position = muzzle.global_position
-	arrow.setup(direction, get_damage())
+	var aim := aim_position - global_position   # desde el jugador, no desde la boca del arma
+	var dir := aim.normalized() if aim.length() > 4.0 else fallback
+	var projectile := projectile_scene.instantiate()
+	get_tree().current_scene.add_child(projectile)
+	projectile.global_position = muzzle.global_position
+	projectile.setup(dir, get_damage())

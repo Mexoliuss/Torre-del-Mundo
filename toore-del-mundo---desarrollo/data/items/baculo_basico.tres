@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://m7pgubju4fig"]
+
+[ext_resource type="Texture2D" uid="uid://cnya21uwlasvr" path="res://entidades/drops/Sprites/baculo_base.png" id="1_5cf7k"]
+[ext_resource type="Script" uid="uid://vhrrdh3jtqqt" path="res://data/weapon_data.gd" id="1_rv7si"]
+[ext_resource type="Script" uid="uid://d3lxxayh3psot" path="res://data/upgrade_step.gd" id="2_ev01b"]
+[ext_resource type="PackedScene" uid="uid://c3xgtwbh7kb4d" path="res://entidades/Armas/baculo/baculo.tscn" id="3_ev01b"]
+[ext_resource type="Script" uid="uid://bb6ra2r8q2hev" path="res://data/item_cost.gd" id="3_tghae"]
+[ext_resource type="Resource" uid="uid://cto2tbjmrwikt" path="res://data/items/GotaAgua.tres" id="4_y8qsy"]
+[ext_resource type="Resource" uid="uid://dqn8g2w7ukk38" path="res://data/items/PequeñaLlama.tres" id="5_y8qsy"]
+
+[sub_resource type="Resource" id="Resource_d1haw"]
+script = ExtResource("3_tghae")
+item = ExtResource("4_y8qsy")
+amount = 3
+metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
+
+[sub_resource type="Resource" id="Resource_mlldk"]
+script = ExtResource("2_ev01b")
+costs = Array[ExtResource("3_tghae")]([SubResource("Resource_d1haw")])
+metadata/_custom_type_script = "uid://d3lxxayh3psot"
+
+[sub_resource type="Resource" id="Resource_v7tex"]
+script = ExtResource("3_tghae")
+item = ExtResource("4_y8qsy")
+amount = 5
+metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
+
+[sub_resource type="Resource" id="Resource_5cf7k"]
+script = ExtResource("2_ev01b")
+costs = Array[ExtResource("3_tghae")]([SubResource("Resource_v7tex")])
+metadata/_custom_type_script = "uid://d3lxxayh3psot"
+
+[sub_resource type="Resource" id="Resource_y8qsy"]
+script = ExtResource("3_tghae")
+item = ExtResource("4_y8qsy")
+amount = 4
+metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
+
+[sub_resource type="Resource" id="Resource_07wx8"]
+script = ExtResource("3_tghae")
+item = ExtResource("5_y8qsy")
+amount = 3
+metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
+
+[sub_resource type="Resource" id="Resource_tghae"]
+script = ExtResource("2_ev01b")
+costs = Array[ExtResource("3_tghae")]([SubResource("Resource_y8qsy"), SubResource("Resource_07wx8")])
+min_world_level = 2
+metadata/_custom_type_script = "uid://d3lxxayh3psot"
+
+[sub_resource type="Resource" id="Resource_o81ad"]
+script = ExtResource("3_tghae")
+item = ExtResource("4_y8qsy")
+amount = 6
+metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
+
+[sub_resource type="Resource" id="Resource_2p6e8"]
+script = ExtResource("3_tghae")
+item = ExtResource("5_y8qsy")
+amount = 5
+metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
+
+[sub_resource type="Resource" id="Resource_7kpjs"]
+script = ExtResource("2_ev01b")
+costs = Array[ExtResource("3_tghae")]([SubResource("Resource_o81ad"), SubResource("Resource_2p6e8")])
+min_world_level = 3
+metadata/_custom_type_script = "uid://d3lxxayh3psot"
+
+[resource]
+script = ExtResource("1_rv7si")
+weapon_scene = ExtResource("3_ev01b")
+upgrade_steps = Array[ExtResource("2_ev01b")]([SubResource("Resource_mlldk"), SubResource("Resource_5cf7k"), SubResource("Resource_tghae"), SubResource("Resource_7kpjs")])
+id = &"103"
+display_name = "Báculo Básico"
+descripcion = "Magia pura, nada elemental. ¿Inutil? Depende a quién le preguntes."
+icon = ExtResource("1_5cf7k")
+type = 1
+metadata/_custom_type_script = "uid://vhrrdh3jtqqt"

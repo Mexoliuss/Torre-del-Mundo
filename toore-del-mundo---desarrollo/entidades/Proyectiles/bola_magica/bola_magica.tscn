@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cjhas61s6w6w6"]
+
+[ext_resource type="PackedScene" uid="uid://dvhdqtmqog5n7" path="res://entidades/Proyectiles/Flecha/flecha_jugador.tscn" id="1_s38xt"]
+
+[node name="Flecha" unique_id=382648843 instance=ExtResource("1_s38xt")]
+speed = 180.0
+lifetime = 2.5
+
+[node name="CollisionShape2D" parent="HitBox" parent_id_path=PackedInt32Array(1345929877) index="0" unique_id=980607179]
+position = Vector2(0, 0)
+scale = Vector2(3, 3)

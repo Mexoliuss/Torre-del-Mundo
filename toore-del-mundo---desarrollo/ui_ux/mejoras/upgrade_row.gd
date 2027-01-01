@@ -52,5 +52,11 @@ func refresh() -> void:
 		label.add_theme_color_override("font_color",
 				COLOR_ENOUGH if have >= cost.amount else COLOR_MISSING)
 		costs_box.add_child(label)
-	upgrade_button.text = "Mejorar"
+	var locked := not GameState.is_upgrade_unlocked(weapon)
+	if locked:
+		var required := Label.new()
+		required.text = "Requiere nivel de mundo %d" % weapon.get_upgrade_min_world_level(level)
+		required.add_theme_color_override("font_color", COLOR_MISSING)
+		costs_box.add_child(required)
+	upgrade_button.text = "Bloqueado" if locked else "Mejorar"
 	upgrade_button.disabled = not GameState.can_upgrade_weapon(weapon)

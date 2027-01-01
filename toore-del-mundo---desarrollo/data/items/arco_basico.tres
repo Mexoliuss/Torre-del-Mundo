@@ -45,6 +45,7 @@ metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
 [sub_resource type="Resource" id="Resource_avb4v"]
 script = ExtResource("2_pd2ls")
 costs = Array[ExtResource("3_133ot")]([SubResource("Resource_qhwcv"), SubResource("Resource_pd2ls")])
+min_world_level = 2
 metadata/_custom_type_script = "uid://d3lxxayh3psot"
 
 [sub_resource type="Resource" id="Resource_133ot"]
@@ -62,6 +63,7 @@ metadata/_custom_type_script = "uid://bb6ra2r8q2hev"
 [sub_resource type="Resource" id="Resource_0lxa2"]
 script = ExtResource("2_pd2ls")
 costs = Array[ExtResource("3_133ot")]([SubResource("Resource_133ot"), SubResource("Resource_kfino")])
+min_world_level = 3
 metadata/_custom_type_script = "uid://d3lxxayh3psot"
 
 [resource]

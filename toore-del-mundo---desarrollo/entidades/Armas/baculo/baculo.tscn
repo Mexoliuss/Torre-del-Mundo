@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c3xgtwbh7kb4d"]
+
+[ext_resource type="Script" uid="uid://cvkhom45djex" path="res://entidades/Armas/ranged_weapon.gd" id="1_0pgjf"]
+[ext_resource type="PackedScene" uid="uid://cjhas61s6w6w6" path="res://entidades/Proyectiles/bola_magica/bola_magica.tscn" id="2_rpxm1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_58epi"]
+
+[node name="Baculo" type="Node2D" unique_id=1948097692]
+script = ExtResource("1_0pgjf")
+projectile_scene = ExtResource("2_rpxm1")
+attack_type = "Spell"
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1545162789]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2028442026]
+sprite_frames = SubResource("SpriteFrames_58epi")

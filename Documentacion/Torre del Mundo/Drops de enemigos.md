@@ -14,7 +14,7 @@ Las tablas son archivos .tres en res://data/loot/
 
 ```mermaid
 flowchart TD
-    A[Muere el enemigo] --> B[LootDropper.drop]
+    A[Muere el enemigo] --> B[EnemyData.loot_table]
     B --> C[LootTable.roll]
     C --> D{Por cada entrada: ¿sale el item? chance}
     D -- No --> E[Se salta]
@@ -24,6 +24,7 @@ flowchart TD
     H --> I[Monitoring se enciende]
     I --> J[El jugador pasa por encima: se suma al inventario]
 ```
+
 * Cada entrada tira **su propio dado**. Un enemigo puede soltar varios items, uno, o ninguno.
 * Sale **un objeto por tipo de item** con su cantidad (x3), no uno por unidad.
 * Si no hay ítems que salgan en una tirada, simplemente no cae nada.
@@ -37,7 +38,7 @@ flowchart TD
 | chance     | Probabilidad de 0.0 a 1.0       |
 | min_amount | Cantidad mínima si el item sale |
 | max_amount | Cantidad máxima si el item sale |
-
+[[Progresión por nivel de mundo]].
 **Crear una tabla**
 1. Clic derecho en data/loot/ -> Crear Nuevo -> Recurso.. -> LootTable.
 2. En **Entires**, agregar elementos con New DropEntry y completar item, chance y cantidades.

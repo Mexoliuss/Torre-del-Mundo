@@ -39,10 +39,13 @@ Personaje controlado por el jugador. Escena res://entidades/jugador/jugador.tscn
 - [ ] Stats base: vida, daño, defensa.
 - [x] Ataque básico.
 - [ ] Esquiva
-- [ ] Inventario ([[Items]]).
-- [ ] Animación de ataque y daño.
+- [x] Inventario ([[Items]]).
+- [x] Animación de ataque y daño.
 
 **Relacionado**
 * [[Concepto]]
 * [[Mecánicas]]
 * [[Assets y licencias]]
+
+## Cambios
+Se agrega StatusComponent para daños por tiempo o buffos y debuffos

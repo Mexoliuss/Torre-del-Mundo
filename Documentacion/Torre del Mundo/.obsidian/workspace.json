@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "6e932911d7cc079a",
+        "id": "4e806fc88e959ab0",
         "type": "tabs",
         "children": [
           {
-            "id": "1435dd56998e0307",
+            "id": "5263816be3d0e9de",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Base de Datos de los objetos, enemigos, efectos, etc.md",
+                "file": "Concepto.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Base de Datos de los objetos, enemigos, efectos, etc"
+              "title": "Concepto"
             }
           }
         ]
@@ -188,35 +188,36 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "1435dd56998e0307",
+  "active": "5263816be3d0e9de",
   "lastOpenFiles": [
+    "Escalado de mundo.md",
+    "Jugador.md",
+    "Armas.md",
+    "Sistema de Combate.md",
+    "Tienda.md",
+    "Mejoras de armas.md",
+    "Drops de enemigos.md",
+    "Arquero.md",
+    "Flecha.md",
+    "Lanza y báculo.md",
+    "Enemigos.md",
+    "Efectos de estado.md",
+    "Progresión por nivel de mundo.md",
     "Base de Datos de los objetos, enemigos, efectos, etc.md",
     "Sin título.base",
     "Sin título.canvas",
     "Assets y licencias.md",
     "HUD.md",
-    "Drops de enemigos.md",
     "Tareas.md",
     "Daño y muerte.md",
-    "Mejoras de armas.md",
-    "Tienda.md",
     "Aldeanos.md",
     "Arco.md",
     "Interfaz de inventario.md",
     "Torre.md",
-    "Sistema de Combate.md",
     "Prototipo.md",
     "Prototipado de enemigos.md",
     "Mundo.md",
     "Mecánicas.md",
-    "Jugador.md",
-    "Items.md",
-    "GameState e inventario.md",
-    "Flecha (proyectiles).md",
-    "Escalado de mundo.md",
-    "Enemigos.md",
-    "Concepto.md",
-    "Arquero.md",
     "Sin nombre"
   ]
 }

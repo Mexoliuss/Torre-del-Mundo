@@ -113,7 +113,7 @@ flowchart LR
 
 **Pendiente**
  - [ ] Balancear costos con los materiales reales de cada isla.
- - [ ] Decidir si el nivel de arma interactúa con el nivel de mundo.
+ - [x] Decidir si el nivel de arma interactúa con el nivel de mundo.
  - [ ] Guardar *weapon_levels* y *equipped_weapon* en el guardado de partida.
  - [ ] Efecto visual o sonoro al mejorar.
  - [ ] Cambios visuales por nivel (color del arma) en vez de sprites nuevos.
@@ -126,3 +126,7 @@ flowchart LR
 * [[Items]].
 * [[Escalado de mundo]].
 * [[GameState e inventario]].
+
+## Cambios
+* UpgradeStep tiene min_world_level, y WeaponData la función get_ipgrade_min_world_level. 
+* is_upgrade_unlocked es la función de GameState para ver si se desbloquean las armas o no.

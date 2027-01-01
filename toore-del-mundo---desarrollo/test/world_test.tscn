@@ -8,12 +8,17 @@
 [ext_resource type="Resource" uid="uid://djldc4lsiym2" path="res://data/effects/veneno.tres" id="5_gqdj5"]
 [ext_resource type="PackedScene" uid="uid://dyvdxprb8a2ts" path="res://entidades/enemigos/Archer/archer.tscn" id="6_y5qp1"]
 [ext_resource type="PackedScene" uid="uid://bl155jiaeesu4" path="res://ui_ux/inventario/inventario_ui.tscn" id="7_0mvj0"]
+[ext_resource type="Script" uid="uid://dnwd1vg4rikik" path="res://data/trade_data.gd" id="10_6e1fa"]
 [ext_resource type="PackedScene" uid="uid://n8bhkosuu2b2" path="res://entidades/npcs/vendedor/vendedor.tscn" id="10_7i3b7"]
 [ext_resource type="PackedScene" uid="uid://qnw43g0rxhcp" path="res://entidades/npcs/reforjador/reforjador.tscn" id="10_fum70"]
+[ext_resource type="Resource" uid="uid://ca8tjin3e5dlu" path="res://data/trades/trade_arco_base.tres" id="11_ak4k4"]
+[ext_resource type="Resource" uid="uid://bryw1dnn7hyqp" path="res://data/trades/trade_baculo_basico.tres" id="12_f7f8f"]
 [ext_resource type="PackedScene" uid="uid://cwvj8vlpo6lsl" path="res://ui_ux/tienda/tienda_ui.tscn" id="12_fum70"]
+[ext_resource type="Resource" uid="uid://c3rs1wchfagy8" path="res://data/trades/trade_espada_basica.tres" id="13_bymue"]
 [ext_resource type="PackedScene" uid="uid://dm4o1p1nu3gnb" path="res://ui_ux/hud/hud.tscn" id="13_fum70"]
 [ext_resource type="PackedScene" uid="uid://buwx1te60118a" path="res://ui_ux/mejoras/mejoras_ui.tscn" id="13_gqdj5"]
 [ext_resource type="PackedScene" uid="uid://cbshdfqij50wm" path="res://entidades/enemigos/guerrero/guerrero.tscn" id="14_gqdj5"]
+[ext_resource type="Resource" uid="uid://clqljgq73rbt0" path="res://data/trades/trade_lanza_basica.tres" id="14_lbncx"]
 [ext_resource type="PackedScene" uid="uid://72glk5sekpt2" path="res://entidades/enemigos/sapo/sapo.tscn" id="15_tmgs5"]
 
 [node name="WorldTest" type="Node2D" unique_id=1907321190]
@@ -33,6 +38,7 @@ offset_right = 500.0
 offset_bottom = 750.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0.45764607, 0.4160306, 0.06613122, 1)
 
 [node name="Jugador" parent="." unique_id=923909016 instance=ExtResource("1_1lugb")]
@@ -46,8 +52,12 @@ position = Vector2(-377, 167)
 [node name="Guerrero" parent="." unique_id=767761734 instance=ExtResource("14_gqdj5")]
 position = Vector2(-449, -190)
 
+[node name="Sapo" parent="." unique_id=734216082 instance=ExtResource("15_tmgs5")]
+position = Vector2(-414, 651)
+
 [node name="Vendedor" parent="." unique_id=1598086076 instance=ExtResource("10_7i3b7")]
 position = Vector2(443, 190)
+trades = Array[ExtResource("10_6e1fa")]([ExtResource("11_ak4k4"), ExtResource("12_f7f8f"), ExtResource("13_bymue"), ExtResource("14_lbncx")])
 
 [node name="Reforjador" parent="." unique_id=2001158593 instance=ExtResource("10_fum70")]
 position = Vector2(2, 534)
@@ -59,6 +69,3 @@ position = Vector2(2, 534)
 [node name="MejorasUi" parent="." unique_id=725390565 instance=ExtResource("13_gqdj5")]
 
 [node name="Hud" parent="." unique_id=383283307 instance=ExtResource("13_fum70")]
-
-[node name="Sapo" parent="." unique_id=734216082 instance=ExtResource("15_tmgs5")]
-position = Vector2(-414, 651)

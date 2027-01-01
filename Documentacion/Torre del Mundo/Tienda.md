@@ -102,7 +102,7 @@ flowchart LR
 - [ ] Feedback de compra (sonido o mensaje; hoy solo imprime en consola).
 - [ ] Ofertas de materiales y consumibles, no solo armas.
 - [ ] Oferta con varias unidades (*result_amount* mayor que 1) probada.
-- [ ] Ofertas que dependan del nivel de mundo.
+- [x] Ofertas que dependan del nivel de mundo.
 
 **Relacionado**
 * [[Aldeanos]].
@@ -110,3 +110,8 @@ flowchart LR
 * [[Items]].
 * [[GameState e inventario]].
 * [[Interfaz de inventario]].
+
+## Cambios
+* TradeData tiene min_world_level e is_unlocked().
+* execute rechaza ofertas bloqueadas.
+* Se suma el botón bloqueado para verificar compras no disponibles.

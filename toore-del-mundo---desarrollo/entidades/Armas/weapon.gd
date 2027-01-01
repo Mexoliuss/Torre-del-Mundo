@@ -10,7 +10,11 @@ extends Node2D
 @onready var hitbox: HitBox = get_node_or_null("PuntoDeAtaque/HitBox")
 
 var data: WeaponData
+var aim_position := Vector2.ZERO
 
+
+func aim_at(world_position: Vector2) -> void:
+	aim_position = world_position
 
 func setup(weapon_data: WeaponData) -> void:
 	data = weapon_data

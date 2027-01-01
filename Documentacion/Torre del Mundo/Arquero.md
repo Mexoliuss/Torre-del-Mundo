@@ -4,7 +4,7 @@ Escena: res://entidades/enemigos/arquero/arquero.tscn
 
 **Estructura de la escena**
 
-	Arquero (Node2D)                ← arquero.gd
+	Arquero (RangedEnemy - CharacterBody2D)                ← ranged_enemy.gd
 	├── AnimatedSprite2D
 	├── Marker2D "Muzzle"           ← punto donde nace la flecha
 	├── HealthComponent
@@ -68,11 +68,11 @@ flowchart TD
 | Sin efecto en general   | Script sin adjuntar al nodo raíz.                                                      |
 
 **Pendiente**
-- [ ] Animación de daño (*hurt*).
-- [ ] Animación de muerte y drops.
-- [ ] Retroceso al ser golpeado.
-- [ ] Que retroceda si el jugador se acerca (pasar a *CharacterBody2D*)
-- [ ] Pasar vida, daño y rango a un Resource *EnemyData*.
+- [x] Animación de daño (*hurt*).
+- [x] Animación de muerte y drops.
+- [x] Retroceso al ser golpeado.
+- [x] Que retroceda si el jugador se acerca (pasar a *CharacterBody2D*)
+- [x] Pasar vida, daño y rango a un Resource *EnemyData*.
 - [ ] Variante elemental por isla.
 
 **Relacionado**

@@ -55,6 +55,7 @@ flowchart LR
 | 3        | hurtbox_enemigo |
 | 4        | hitbox_jugador  |
 | 5        | hitbox_enemigo  |
+| 6        | cuerpo_enemigo  |
 Regla: cada área vive en **su capa** y tiene como **máscara** la capa de lo que quiere detectar.
 
 | **Nodo**            | **Layer** | **Mask** |
@@ -78,11 +79,11 @@ Configuración de las hitboxes: *Monitoring* y *Monitorable* desactivados por de
 
 **Pendiente**
 - [x] Animación de ataque sincronizada con la hitbox (en curso).
-- [ ] Animación de daño en el enemigo (hit reaction).
-- [ ] Retroceso al recibir un golpe.
+- [x] Animación de daño en el enemigo (hit reaction).
+- [x] Retroceso al recibir un golpe.
 - [x] Daño del jugador definido por arma y nivel de mundo.
 - [x] HitBox y HurtBox del jugador (para que los enemigos le hagan daño).
-- [ ] Invulnerabilidad breve tras recibir daño.
+- [x] Invulnerabilidad breve tras recibir daño.
 - [ ] Esquivar.
 
 **Relacionado**

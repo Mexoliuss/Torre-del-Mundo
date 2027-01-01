@@ -56,6 +56,8 @@ func can_upgrade_weapon(data: WeaponData) -> bool:
 	var level := get_weapon_level(data)
 	if level >= data.max_level():
 		return false
+	if not is_upgrade_unlocked(data):
+		return false
 	for cost in data.get_upgrade_costs(level):
 		if not inventory.has(cost.item, cost.amount):
 			return false
@@ -71,3 +73,6 @@ func upgrade_weapon(data: WeaponData) -> bool:
 	weapon_levels[data.id] = level + 1
 	weapon_upgraded.emit(data, level + 1)
 	return true
+	
+func is_upgrade_unlocked(data: WeaponData) -> bool:
+	return world_level >= data.get_upgrade_min_world_level(get_weapon_level(data))
