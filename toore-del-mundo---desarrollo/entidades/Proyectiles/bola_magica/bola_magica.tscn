@@ -1,11 +1,36 @@
 [gd_scene format=3 uid="uid://cjhas61s6w6w6"]
 
-[ext_resource type="PackedScene" uid="uid://dvhdqtmqog5n7" path="res://entidades/Proyectiles/Flecha/flecha_jugador.tscn" id="1_s38xt"]
+[ext_resource type="Script" uid="uid://v6cr4cyuncni" path="res://entidades/Proyectiles/bola_magica/bola_magica.gd" id="1_ccqcg"]
+[ext_resource type="Script" uid="uid://wk0bnvo2xvid" path="res://componentes/hitbox.gd" id="2_57o76"]
 
-[node name="Flecha" unique_id=382648843 instance=ExtResource("1_s38xt")]
-speed = 180.0
-lifetime = 2.5
+[sub_resource type="SpriteFrames" id="SpriteFrames_38b8f"]
+animations = [{
+"frames": [],
+"loop": 0,
+"name": &"impact",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"travel",
+"speed": 5.0
+}]
 
-[node name="CollisionShape2D" parent="HitBox" parent_id_path=PackedInt32Array(1345929877) index="0" unique_id=980607179]
-position = Vector2(0, 0)
-scale = Vector2(3, 3)
+[sub_resource type="CircleShape2D" id="CircleShape2D_58epi"]
+
+[node name="BolaMagica" type="Node2D" unique_id=2085621915]
+script = ExtResource("1_ccqcg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=976233149]
+sprite_frames = SubResource("SpriteFrames_38b8f")
+animation = &"impact"
+
+[node name="HitBox" type="Area2D" parent="." unique_id=242907629]
+collision_layer = 8
+collision_mask = 5
+monitorable = false
+script = ExtResource("2_57o76")
+metadata/_custom_type_script = "uid://wk0bnvo2xvid"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=642986408]
+shape = SubResource("CircleShape2D_58epi")

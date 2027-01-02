@@ -4,6 +4,7 @@ extends Node2D
 @export var attack_type: String = "Attack"
 @export var hit_start_frame: int = 2
 @export var hit_end_frame: int = 4
+@export var eight_directions: bool = false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var hit_pivot: Node2D = get_node_or_null("PuntoDeAtaque")
@@ -50,8 +51,21 @@ func sync(anim: StringName, frame: int) -> void:
 # Comportamiento por defecto (cuerpo a cuerpo). Las armas a distancia lo reemplazan.
 func _process_attack(anim: StringName, frame: int, attacking: bool) -> void:
 	if hit_pivot:
-		hit_pivot.scale.x = -1.0 if anim.ends_with("_left") else 1.0
+		var index := -1
+		if eight_directions and attacking:
+			index = Directions.NAMES.find(String(anim).trim_prefix(attack_type + "_"))
+		if index >= 0:
+			hit_pivot.scale.x = 1.0
+			hit_pivot.rotation = index * PI / 4.0   # la hitbox apunta hacia donde se ataca
+		else:
+			hit_pivot.rotation = 0.0
+			hit_pivot.scale.x = -1.0 if anim.ends_with("_left") else 1.0
 	if hitbox == null:
 		return
 	var active := attacking and frame >= hit_start_frame and frame <= hit_end_frame
 	hitbox.set_deferred("monitoring", active)
+
+# Nombre de la animación de ataque hacia la posición apuntada.
+func get_attack_animation(origin: Vector2) -> String:
+	var index := Directions.index_from(aim_position - origin, eight_directions)
+	return "%s_%s" % [attack_type, Directions.NAMES[index]]

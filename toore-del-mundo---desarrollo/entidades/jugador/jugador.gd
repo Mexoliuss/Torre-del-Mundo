@@ -62,11 +62,15 @@ func _attack() -> void:
 	if weapon == null:
 		return
 	var mouse_position := get_global_mouse_position()
-	facing = "left" if mouse_position.x < global_position.x else "right"
-	var anim := weapon.attack_type + "_" + facing
+	if absf(mouse_position.x - global_position.x) > 2.0:
+		facing = "left" if mouse_position.x < global_position.x else "right"
+
+	weapon.aim_at(mouse_position)
+	var anim := weapon.get_attack_animation(global_position)
+	if not sprite.sprite_frames.has_animation(anim):
+		anim = "%s_%s" % [weapon.attack_type, facing]   # sin versión diagonal, usa izquierda o derecha
 	if not sprite.sprite_frames.has_animation(anim):
 		return
-	weapon.aim_at(mouse_position)
 	is_attacking = true
 	sprite.play(anim)
 	
