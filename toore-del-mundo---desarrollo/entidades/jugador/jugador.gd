@@ -8,6 +8,7 @@ extends CharacterBody2D
 @onready var weapon_slot: Node2D = $slotArma
 @onready var hurtbox: HurtBox = $HurtBox
 @onready var status: StatusComponent = $StatusComponent
+@onready var mana: ManaComponent = $ManaComponent
 
 const HIT_START_FRAME := 2 #primer cuadro con daño activo
 const HIT_END_FRAME := 3 # Ultimo cuadro con daño activo
@@ -71,6 +72,10 @@ func _attack() -> void:
 		anim = "%s_%s" % [weapon.attack_type, facing]   # sin versión diagonal, usa izquierda o derecha
 	if not sprite.sprite_frames.has_animation(anim):
 		return
+	if not mana.spend(weapon.data.mana_cost):
+		return
+	is_attacking = true
+	sprite.play(anim)
 	is_attacking = true
 	sprite.play(anim)
 	

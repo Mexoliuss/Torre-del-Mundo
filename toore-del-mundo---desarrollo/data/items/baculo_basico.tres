@@ -69,7 +69,9 @@ metadata/_custom_type_script = "uid://d3lxxayh3psot"
 [resource]
 script = ExtResource("1_rv7si")
 weapon_scene = ExtResource("3_ev01b")
+base_damage = 14
 upgrade_steps = Array[ExtResource("2_ev01b")]([SubResource("Resource_mlldk"), SubResource("Resource_5cf7k"), SubResource("Resource_tghae"), SubResource("Resource_7kpjs")])
+mana_cost = 10
 id = &"103"
 display_name = "Báculo Básico"
 descripcion = "Magia pura, nada elemental. ¿Inutil? Depende a quién le preguntes."

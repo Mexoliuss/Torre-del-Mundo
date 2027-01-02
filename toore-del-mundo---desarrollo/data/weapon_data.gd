@@ -5,6 +5,7 @@ extends ItemData
 @export var base_damage: int = 10
 @export var damage_per_level: float = 0.25
 @export var upgrade_steps: Array[UpgradeStep] = []
+@export var mana_cost: int = 0
 
 func _init() -> void:
 	type = Type.ARMA

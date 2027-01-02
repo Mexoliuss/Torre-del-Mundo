@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://76tw5q4a4urw" path="res://entidades/jugador/sprites/Spear_up.png" id="18_ysk04"]
 [ext_resource type="Texture2D" uid="uid://d01fus2x0wcif" path="res://entidades/jugador/sprites/Spear_up_left.png" id="19_x6fhu"]
 [ext_resource type="Texture2D" uid="uid://dhvwhnli5gcha" path="res://entidades/jugador/sprites/Spear_up_right.png" id="20_a2sll"]
+[ext_resource type="Script" uid="uid://broyct15ut5ja" path="res://componentes/mana_component.gd" id="26_tqia3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8wl50"]
 atlas = ExtResource("2_deohb")
@@ -798,10 +799,6 @@ shape = SubResource("CapsuleShape2D_utu8p")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1598906477]
 
-[node name="HealthComponent" type="Node" parent="." unique_id=1870967307]
-script = ExtResource("9_s2aq0")
-metadata/_custom_type_script = "uid://4gwtpxnoh62i"
-
 [node name="HurtBox" type="Area2D" parent="." unique_id=2081379284 node_paths=PackedStringArray("health", "status")]
 collision_layer = 2
 collision_mask = 0
@@ -815,7 +812,15 @@ metadata/_custom_type_script = "uid://deaoobwiacd4v"
 position = Vector2(-6, 1)
 shape = SubResource("CapsuleShape2D_58epi")
 
+[node name="HealthComponent" type="Node" parent="." unique_id=1870967307]
+script = ExtResource("9_s2aq0")
+metadata/_custom_type_script = "uid://4gwtpxnoh62i"
+
 [node name="StatusComponent" type="Node" parent="." unique_id=2024689469 node_paths=PackedStringArray("health")]
 script = ExtResource("17_281kt")
 health = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://bkxvx6bonreli"
+
+[node name="ManaComponent" type="Node" parent="." unique_id=874330739]
+script = ExtResource("26_tqia3")
+metadata/_custom_type_script = "uid://broyct15ut5ja"

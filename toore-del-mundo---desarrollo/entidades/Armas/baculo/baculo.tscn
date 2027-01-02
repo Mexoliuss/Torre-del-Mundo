@@ -10,7 +10,8 @@ script = ExtResource("1_0pgjf")
 projectile_scene = ExtResource("2_rpxm1")
 attack_type = "Spell"
 
-[node name="Marker2D" type="Marker2D" parent="." unique_id=1545162789]
+[node name="Muzzle" type="Marker2D" parent="." unique_id=1545162789]
+position = Vector2(70, 30)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2028442026]
 sprite_frames = SubResource("SpriteFrames_58epi")
