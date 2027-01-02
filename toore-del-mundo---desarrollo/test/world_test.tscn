@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://cto2tbjmrwikt" path="res://data/items/GotaAgua.tres" id="2_utu8p"]
 [ext_resource type="Resource" uid="uid://dqn8g2w7ukk38" path="res://data/items/PequeñaLlama.tres" id="3_wct38"]
 [ext_resource type="Script" uid="uid://c6fgy61h1phd5" path="res://data/item_data.gd" id="4_r4qap"]
+[ext_resource type="Resource" uid="uid://bignu606xu8px" path="res://data/items/lanza_basica.tres" id="5_ak4k4"]
 [ext_resource type="Resource" uid="uid://djldc4lsiym2" path="res://data/effects/veneno.tres" id="5_gqdj5"]
 [ext_resource type="PackedScene" uid="uid://dyvdxprb8a2ts" path="res://entidades/enemigos/Archer/archer.tscn" id="6_y5qp1"]
 [ext_resource type="PackedScene" uid="uid://bl155jiaeesu4" path="res://ui_ux/inventario/inventario_ui.tscn" id="7_0mvj0"]
@@ -23,7 +24,7 @@
 
 [node name="WorldTest" type="Node2D" unique_id=1907321190]
 script = ExtResource("1_2ok24")
-starter_items = Array[ExtResource("4_r4qap")]([ExtResource("2_utu8p"), ExtResource("3_wct38")])
+starter_items = Array[ExtResource("4_r4qap")]([ExtResource("2_utu8p"), ExtResource("3_wct38"), ExtResource("5_ak4k4")])
 test_poison = ExtResource("5_gqdj5")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=299760292]

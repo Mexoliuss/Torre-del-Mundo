@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" uid="uid://dtv22gjjtbdjj" path="res://entidades/jugador/sprites/Shoot_right.png" id="8_ow0e5"]
 [ext_resource type="Script" uid="uid://4gwtpxnoh62i" path="res://componentes/health_component.gd" id="9_s2aq0"]
 [ext_resource type="Script" uid="uid://deaoobwiacd4v" path="res://componentes/hurtbox.gd" id="10_rsx3y"]
+[ext_resource type="Texture2D" uid="uid://bnahrtofyqnhh" path="res://entidades/jugador/sprites/Spear_left.png" id="13_os0gh"]
+[ext_resource type="Texture2D" uid="uid://cfbftu3o31bde" path="res://entidades/jugador/sprites/Spear_right.png" id="14_axss4"]
 [ext_resource type="Script" uid="uid://bkxvx6bonreli" path="res://componentes/status_effect_data.gd" id="17_281kt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8wl50"]
@@ -241,6 +243,30 @@ region = Rect2(1152, 0, 192, 192)
 [sub_resource type="AtlasTexture" id="AtlasTexture_tonpi"]
 atlas = ExtResource("8_ow0e5")
 region = Rect2(1344, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1huxf"]
+atlas = ExtResource("13_os0gh")
+region = Rect2(384, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6elig"]
+atlas = ExtResource("13_os0gh")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3u1s"]
+atlas = ExtResource("13_os0gh")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qw4so"]
+atlas = ExtResource("14_axss4")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ymqac"]
+atlas = ExtResource("14_axss4")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1wo8"]
+atlas = ExtResource("14_axss4")
+region = Rect2(384, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nmh0w"]
 atlas = ExtResource("4_2rudo")
@@ -512,6 +538,34 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_1huxf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6elig")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o3u1s")
+}],
+"loop": 0,
+"name": &"Spear_left",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qw4so")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ymqac")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1wo8")
+}],
+"loop": 0,
+"name": &"Spear_right",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_nmh0w")
 }, {
 "duration": 1.0,
@@ -571,7 +625,7 @@ starting_weapon = ExtResource("2_s2aq0")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2111959983]
 sprite_frames = SubResource("SpriteFrames_58epi")
-animation = &"Idle_left"
+animation = &"Spear_left"
 autoplay = "Idle_right"
 
 [node name="slotArma" type="Node2D" parent="." unique_id=589411945]
